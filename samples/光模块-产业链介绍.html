@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>光模块产业链 · 一份给所有人的介绍</title>
+<style>
+  :root{
+    --bg:#faf8f3; --paper:#fffdf8; --ink:#211f1a; --muted:#6f6a60; --faint:#938c80;
+    --line:#e9e2d4; --clay:#c4623f; --clay-soft:#d98a6a;
+    --import:#9a4a32; --import-bg:#f4e6df;
+    --catch:#8a6f1f; --catch-bg:#f1ebd6;
+    --mature:#4d6b4a; --mature-bg:#e7efe2;
+    --gap:#7a7468; --gap-bg:#ece8df;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.78;-webkit-font-smoothing:antialiased}
+  .serif{font-family:"Songti SC",Georgia,"Times New Roman","STSong",serif}
+  .wrap{max-width:780px;margin:0 auto;padding:0 26px}
+  /* cover */
+  .cover{padding:72px 0 30px;border-bottom:1px solid var(--line);margin-bottom:8px}
+  .eyebrow{font-size:13px;letter-spacing:.18em;color:var(--clay);text-transform:uppercase;margin-bottom:18px;font-weight:600}
+  h1{font-family:"Songti SC",Georgia,serif;font-size:40px;line-height:1.25;margin:0 0 18px;font-weight:700;letter-spacing:.5px}
+  .dek{font-size:18px;color:var(--muted);line-height:1.7;max-width:600px}
+  .asof{margin-top:22px;font-size:13px;color:var(--faint)}
+  .asof b{color:var(--clay);font-weight:600}
+  /* section */
+  section{padding:42px 0;border-bottom:1px solid var(--line)}
+  .snum{font-family:"Songti SC",Georgia,serif;color:var(--clay);font-size:15px;font-weight:700;letter-spacing:.05em}
+  h2{font-family:"Songti SC",Georgia,serif;font-size:27px;margin:6px 0 8px;font-weight:700;letter-spacing:.5px}
+  .intro{color:var(--muted);font-size:15.5px;margin:0 0 26px;max-width:640px}
+  /* flow */
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 30px;font-size:13.5px}
+  .flow .step{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--ink)}
+  .flow .step .s{display:block;font-size:11px;color:var(--faint);margin-bottom:1px}
+  .flow .ar{color:var(--clay-soft);font-weight:700}
+  .flow .step.up{border-color:#e3d3c4} .flow .step.down{border-color:#d9e0d0}
+  /* node cards */
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin:16px 0;
+    box-shadow:0 1px 3px rgba(80,60,30,.04);position:relative}
+  .card .stamp{position:absolute;top:18px;right:22px;font-size:11.5px;color:var(--faint)}
+  .card h3{font-family:"Songti SC",Georgia,serif;font-size:20px;margin:0 0 3px;font-weight:700}
+  .card .seat{font-size:12.5px;color:var(--clay);letter-spacing:.04em;margin-bottom:14px}
+  .qa{margin:9px 0;font-size:15px}
+  .qa .q{color:var(--faint);font-size:13px;display:block;margin-bottom:1px}
+  .qa .a{color:var(--ink)}
+  .spec{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+  .spec > div{background:#fbf7ef;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px}
+  .spec .lab{font-size:11.5px;color:var(--faint);margin-bottom:2px}
+  .tags{margin-top:12px}
+  .lbl{display:inline-block;font-size:12.5px;border-radius:6px;padding:2px 11px;font-weight:600;margin-right:6px}
+  .lbl.import{background:var(--import-bg);color:var(--import)}
+  .lbl.catch{background:var(--catch-bg);color:var(--catch)}
+  .lbl.mature{background:var(--mature-bg);color:var(--mature)}
+  .who{margin-top:11px;font-size:13.5px;color:var(--muted)}
+  .who b{color:var(--ink)}
+  .pearl{background:#f7efe7;border-left:3px solid var(--clay);border-radius:0 10px 10px 0;padding:18px 22px;margin:26px 0 6px;font-size:15.5px;line-height:1.8}
+  .pearl .serif{font-size:16px}
+  .moneyline{font-size:15px;color:var(--ink);background:#fbf7ef;border:1px dashed var(--line);border-radius:10px;padding:12px 16px;margin-top:18px}
+  /* evolution timeline */
+  .evo{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:8px 0 24px}
+  .evo .col{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 16px}
+  .evo .col h4{font-family:"Songti SC",serif;margin:0 0 4px;font-size:16px}
+  .evo .col .when{font-size:12px;color:var(--clay);font-weight:600;margin-bottom:8px}
+  .evo .col p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.7}
+  .conf{display:inline-block;font-size:11px;border-radius:5px;padding:1px 7px;margin-top:8px;background:var(--gap-bg);color:var(--gap)}
+  .angles div{margin:14px 0}
+  .angles h4{font-family:"Songti SC",serif;font-size:16px;margin:0 0 2px;color:var(--ink)}
+  .angles h4 .n{color:var(--clay)}
+  .angles p{margin:0;font-size:14.5px;color:var(--muted)}
+  /* roundtable */
+  .rt-q{font-family:"Songti SC",serif;font-size:18px;color:var(--ink);margin:4px 0 6px}
+  .host{font-size:14.5px;color:var(--muted);font-style:italic;margin:14px 0}
+  .host b{color:var(--clay);font-style:normal}
+  .turn{border-left:3px solid var(--line);padding:6px 0 6px 18px;margin:14px 0}
+  .turn .nm{font-weight:700;font-size:14.5px}
+  .turn .nm .mb{color:var(--faint);font-weight:400;font-size:12.5px}
+  .turn .act{font-size:11px;color:var(--clay);border:1px solid #e6cfc4;border-radius:5px;padding:0 7px;margin-left:7px}
+  .turn p{margin:5px 0 0;font-size:14.5px}
+  .turn .tldr{color:var(--faint);font-size:12.5px;margin-top:4px}
+  .turn.t1{border-left-color:#cfd8c8} .turn.t2{border-left-color:#e0cfc0}
+  .turn.t3{border-left-color:#d2c9bb} .turn.t4{border-left-color:#d9c6cc} .turn.t5{border-left-color:#c9d2d8}
+  .ascii{background:#2a2620;color:#e9e0cf;border-radius:12px;padding:18px 20px;margin:18px 0;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5;white-space:pre;overflow-x:auto}
+  .net{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-top:18px}
+  .net .row{margin:7px 0;font-size:14.5px}
+  .net .row .k{font-family:"Songti SC",serif;color:var(--clay);font-weight:700;margin-right:6px}
+  /* profit map */
+  .mg{margin:16px 0 6px}
+  .mg .r{display:flex;align-items:center;gap:12px;margin:9px 0;font-size:14.5px}
+  .mg .r .nm{width:120px;flex:none;color:var(--ink)}
+  .mg .r .track{flex:1;height:20px;background:#efe8da;border-radius:10px;overflow:hidden}
+  .mg .r .track i{display:block;height:100%;background:linear-gradient(90deg,#dba07f,#c4623f);border-radius:10px}
+  .mg .r .v{width:120px;flex:none;text-align:right;color:var(--clay);font-weight:600;font-size:13.5px}
+  /* progress */
+  .prog{display:flex;gap:5px;margin:14px 0 6px}
+  .prog .seg{flex:1;text-align:center;font-size:12.5px;padding:10px 5px;border-radius:9px;border:1px solid var(--line);line-height:1.4}
+  .prog .seg .t{display:block;font-size:11px;color:var(--faint);margin-bottom:2px}
+  .prog .seg.done{background:#e7efe2;color:#46663f;border-color:#cfe0c4}
+  .prog .seg.now{background:#f4e6df;color:#9a4a32;border-color:#e6cdc1;font-weight:700}
+  .prog .seg.todo{background:#f6f2ea;color:#988f80}
+  .signals{background:#fbf7ef;border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:14.5px;margin-top:12px;line-height:1.8}
+  .signals b{color:var(--clay)}
+  .persona{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0}
+  .persona .p{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:15px 16px}
+  .persona .p .tt{font-family:"Songti SC",serif;font-size:16px;font-weight:700;margin-bottom:5px}
+  .persona .p.flex .tt{color:#c4623f} .persona .p.solid .tt{color:#46663f} .persona .p.calm .tt{color:#6f6a60}
+  .persona .p p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.7}
+  .vtab{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+  .vtab th,.vtab td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  .vtab th{background:#f3ede1;font-size:12.5px;color:#574f42;font-family:"Songti SC",serif}
+  .vtab .bull{color:#46663f} .vtab .bear{color:#9a4a32}
+  .modnum{font-family:"Songti SC",serif;color:var(--clay);font-weight:700;margin-right:6px}
+  .mod{margin:24px 0}
+  .mod h3{font-family:"Songti SC",serif;font-size:19px;margin:0 0 6px;font-weight:700}
+  .mod p{margin:6px 0;font-size:15px}
+  .chainline{font-size:15px;line-height:2;background:#fbf7ef;border:1px dashed var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}
+  .chainline .hl{color:var(--clay);font-weight:600}
+  /* tech lineage */
+  .lin-gen{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:14px 0 8px}
+  .lin-gen .g{flex:1;min-width:120px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+  .lin-gen .g .yr{font-size:11px;color:var(--clay);font-weight:600}
+  .lin-gen .g .nm{font-family:"Songti SC",serif;font-size:14px;font-weight:700;margin:2px 0 3px;line-height:1.3}
+  .lin-gen .g .ds{font-size:12px;color:var(--muted);line-height:1.55}
+  .lin-gen .g .mat{display:inline-block;margin-top:7px;font-size:10.5px;border-radius:5px;padding:1px 7px}
+  .lin-gen .ar{align-self:center;color:var(--clay-soft);font-weight:700;font-size:15px}
+  .m-lab{background:#ece8df;color:#7a7468} .m-proto{background:#f4e6df;color:#9a4a32}
+  .m-prod{background:#f1ebd6;color:#8a6f1f} .m-main{background:#e7efe2;color:#46663f}
+  .routes{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:16px 0}
+  .route{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:15px 17px;border-top:3px solid var(--clay)}
+  .route h4{font-family:"Songti SC",serif;font-size:16px;margin:0 0 4px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+  .route .stage{font-size:10.5px;border-radius:5px;padding:1px 8px;font-weight:600}
+  .route .core{font-size:13px;color:var(--ink);margin:6px 0}
+  .route .pc{font-size:12.5px;color:var(--muted);margin:3px 0}
+  .route .pc b{color:var(--ink)}
+  .route .who{font-size:12px;color:var(--faint);margin-top:8px;border-top:1px dashed var(--line);padding-top:7px;line-height:1.6}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:8px 0}
+  .ibox{background:#fbf7ef;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .ibox h4{font-family:"Songti SC",serif;font-size:15px;margin:0 0 5px}
+  .ibox p{margin:0;font-size:13px;color:var(--muted);line-height:1.72}
+  .subh{font-family:"Songti SC",serif;font-size:18px;margin:26px 0 2px;font-weight:700}
+  .subnote{color:var(--faint);font-size:12.5px;margin:0 0 4px}
+  /* value-in-segment + player table */
+  .vbox{background:#fbf7ef;border:1px solid var(--line);border-left:3px solid var(--clay);border-radius:8px;padding:9px 13px;margin:10px 0;font-size:13px;line-height:1.7}
+  .vbox b{color:var(--clay)}
+  .ptwrap{overflow-x:auto;margin:8px 0 4px;border:1px solid var(--line);border-radius:10px}
+  table.pt{width:100%;border-collapse:collapse;font-size:12px;min-width:660px;background:#fff}
+  table.pt th,table.pt td{border-bottom:1px solid var(--line);border-right:1px dashed #efe9dc;padding:8px 11px;text-align:left;vertical-align:top;line-height:1.6}
+  table.pt tr:nth-child(even) td{background:#faf8f3}
+  table.pt th{background:#f3ede1;font-family:"Songti SC",serif;font-size:12px;color:#574f42}
+  table.pt td b{color:var(--ink)}
+  /* collapsible player block */
+  details.pdetail{margin:8px 0 4px;border:1px solid var(--line);border-radius:10px;background:#fdfbf6;overflow:hidden}
+  details.pdetail>summary{cursor:pointer;list-style:none;padding:9px 14px;font-size:13px;color:var(--clay);font-weight:600;user-select:none;display:flex;align-items:center;gap:7px}
+  details.pdetail>summary::-webkit-details-marker{display:none}
+  details.pdetail>summary::before{content:"▸";font-size:11px;transition:transform .15s}
+  details.pdetail[open]>summary::before{transform:rotate(90deg)}
+  details.pdetail>summary:hover{background:#f6f1e8}
+  details.pdetail .ptwrap{border:none;border-top:1px solid var(--line);border-radius:0;margin:0}
+  details.pdetail .ptcap{padding:6px 14px 10px}
+  table.pt .rg-h{color:#46663f;font-weight:600} table.pt .rg-c{color:#9a4a32;font-weight:600}
+  table.pt .dg{color:#9aa3b2;font-style:normal}
+  .ptcap{font-size:11px;color:var(--faint);margin:2px 2px 0}
+  /* generation narrative */
+  .gen{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:11px 0;background:var(--paper);border-left:4px solid #c9d2d8}
+  .gen.g1{border-left-color:#8a93a3} .gen.g2{border-left-color:#3d85c6} .gen.g3{border-left-color:#e69138}
+  .gen.g4{border-left-color:#6aa84f} .gen.g5{border-left-color:#cc4125} .gen.g6{border-left-color:#8e7cc3}
+  .gen h4{font-family:"Songti SC",serif;font-size:16px;margin:0 0 7px}
+  .gen .step{font-size:13px;margin:5px 0;line-height:1.7}
+  .gen .step .k{display:inline-block;min-width:64px;color:var(--clay);font-weight:600}
+  .gen .kp{font-size:11.5px;color:var(--faint);margin-top:6px;border-top:1px dashed var(--line);padding-top:5px}
+  /* sticky top nav */
+  .tocnav{position:sticky;top:0;z-index:30;background:rgba(250,248,243,.93);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);margin:0 -26px;padding:11px 26px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font-size:13.5px}
+  .tocnav .lead{font-family:"Songti SC",serif;color:var(--clay);font-weight:700;margin-right:2px}
+  .tocnav a{color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;padding:2px 1px;white-space:nowrap}
+  .tocnav a:hover{color:var(--clay);border-bottom-color:var(--clay)}
+  .tocnav .sep{color:#d8d0bf}
+  :target{scroll-margin-top:56px}
+  /* per-segment illustrations */
+  .illus{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 14px}
+  .illus figure{margin:0;background:#fbf7ef;border:1px solid var(--line);border-radius:10px;padding:8px 8px 6px}
+  .illus svg{width:100%;height:104px;display:block}
+  .illus figcaption{font-size:11px;color:var(--faint);text-align:center;margin-top:5px}
+  .illus .tag{font-size:10px;color:#fff;border-radius:4px;padding:1px 6px;margin-right:4px}
+  .illus .tg-r{background:#5b6472} .illus .tg-c{background:var(--clay)}
+  /* footer */
+  footer{padding:34px 0 70px;color:var(--faint);font-size:13px;line-height:1.85}
+  footer .k{color:var(--muted);font-weight:600}
+  .datalbl{background:var(--gap-bg);color:var(--gap);border-radius:5px;padding:1px 7px;font-size:11px;font-weight:600}
+  footer ul{margin:4px 0;padding-left:18px}
+  .note{font-size:12.5px;color:var(--faint);margin-top:8px}
+  /* v1.0 响应式与打印（html-spec.md 第六节） */
+  @media (max-width:768px){
+    body{padding:0 4px}
+    table{display:block;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+    nav.tocnav{overflow-x:auto;white-space:nowrap}
+    figure{padding:6px}
+  }
+  @media print{
+    nav.tocnav{display:none}
+    details{display:block}
+    details>*{display:block!important}
+    details summary{list-style:none}
+    figure,.step,.qa{break-inside:avoid;page-break-inside:avoid}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- cover -->
+  <div class="cover">
+    <div class="eyebrow">产业链介绍 · 给所有人</div>
+    <h1 class="serif">光模块产业链<br>是怎么一回事？</h1>
+    <p class="dek">AI 服务器之间要高速传海量数据，靠的是光纤里的光。把"电"变成"光"再变回来的小盒子，就是<b>光模块</b>。这篇从最上游的材料，一路讲到你听过的那些公司——不需要任何基础。</p>
+    <div class="asof">信息时间点：<b>截至 2026 年 6 月</b>　·　地域：中国为主，海外对标　·　本文为产业科普，非投资建议</div>
+  </div>
+
+  <nav class="tocnav">
+    <span class="lead">目录</span>
+    <a href="#nav-intro">导读</a><span class="sep">·</span>
+    <a href="#nav-chain">产业链介绍</a><span class="sep">·</span>
+    <a href="#nav-evo">未来演变 / 谱系</a><span class="sep">·</span>
+    <a href="#nav-judge">关键判断</a><span class="sep">·</span>
+    <a href="#nav-rt">产业圆桌</a>
+  </nav>
+
+  <!-- 新手导读：放最前面 -->
+  <div class="pearl" id="nav-intro" style="margin-top:24px">
+    <b class="serif">先用一段话讲清楚这条链：</b>AI 要在成千上万台服务器之间高速传数据，靠的是光纤里的光。要产生光，得有"会发光的芯片"（光芯片），而这种芯片只能长在一种特殊"地基"晶圆（InP 衬底）上，普通硅做不了。问题来了——越往上游（光芯片、衬底）越值钱、技术越难，<b>而中国恰恰在这两段最弱：高速光芯片国产化只有一成，衬底几乎被日本垄断</b>。再往下游（组装成光模块）中国反而全球第一、占了七成。所以这条链的真相是：<b>中国强在下游组装，卡在上游芯片和材料</b>——这也正是未来几年最值得盯的地方。下面从上游到下游，一段段讲清楚。
+  </div>
+
+  <!-- Phase 1 -->
+  <section>
+<span id="nav-chain"></span><div class="snum">01 / 产业链介绍</div>
+    <h2 class="serif">从上游到下游，这条链都有谁</h2>
+    <p class="intro">顺着"东西怎么一步步造出来"的顺序看：最上游是一块"地基"晶圆，往下长出会发光的芯片，再装成器件、拼成模块，最后插到 AI 服务器上。</p>
+
+    <div class="flow">
+      <div class="step up"><span class="s">上游</span>衬底材料</div><span class="ar">→</span>
+      <div class="step up"><span class="s">中游</span>光芯片(发光)</div><span class="ar">→</span>
+      <div class="step"><span class="s">中游</span>无源光芯片</div><span class="ar">→</span>
+      <div class="step"><span class="s">中游</span>器件/封装</div><span class="ar">→</span>
+      <div class="step down"><span class="s">下游</span>光模块成品</div><span class="ar">→</span>
+      <div class="step down"><span class="s">终端</span>AI 服务器</div>
+    </div>
+
+    <!-- 1 衬底 -->
+    <div class="card">
+      <span class="stamp">截至 2026-06</span>
+      <h3>① 衬底材料</h3>
+      <div class="seat">最上游 · 一切的"地基"</div>
+      <div class="illus">
+        <figure><svg viewBox="0 0 220 104">
+          <circle cx="48" cy="44" r="29" fill="#e7eef5" stroke="#5b6472" stroke-width="1.5"/>
+          <line x1="29" y1="60" x2="40" y2="66" stroke="#5b6472" stroke-width="1.5"/>
+          <text x="48" y="48" font-size="9" text-anchor="middle" fill="#5b6472">InP 晶圆</text>
+          <polygon points="92,40 102,44 92,48" fill="#5b6472"/>
+          <rect x="116" y="24" width="92" height="14" fill="#cfe0c8" stroke="#5b6472"/><text x="162" y="34" font-size="8" text-anchor="middle" fill="#3a4663">光发射层（外延生长）</text>
+          <rect x="116" y="38" width="92" height="11" fill="#e3ecdb" stroke="#5b6472"/><text x="162" y="46" font-size="8" text-anchor="middle" fill="#3a4663">外延缓冲层</text>
+          <rect x="116" y="49" width="92" height="24" fill="#d8cba8" stroke="#5b6472"/><text x="162" y="64" font-size="9" text-anchor="middle" fill="#5a4a1e">InP 衬底（地基）</text>
+        </svg><figcaption><span class="tag tg-r">实物结构</span>晶圆 + 横截面：芯片层长在衬底上</figcaption></figure>
+        <figure><svg viewBox="0 0 220 104">
+          <rect x="16" y="76" width="188" height="16" fill="#d8cba8" stroke="#5b6472"/>
+          <text x="110" y="88" font-size="9" text-anchor="middle" fill="#5a4a1e">地基 = InP 衬底</text>
+          <rect x="80" y="40" width="60" height="36" fill="#f3e3dd" stroke="#c4623f" stroke-width="1.5"/>
+          <rect x="88" y="48" width="12" height="10" fill="#e7c8bb"/><rect x="120" y="48" width="12" height="10" fill="#e7c8bb"/>
+          <text x="110" y="72" font-size="9" text-anchor="middle" fill="#9a4a32">光芯片</text>
+          <text x="110" y="26" font-size="9" text-anchor="middle" fill="#5b6472">芯片盖在地基上 · 硅做不了</text>
+        </svg><figcaption><span class="tag tg-c">概念类比</span>给芯片打"地基"的特种晶圆</figcaption></figure>
+      </div>
+      <div class="qa"><span class="q">这个环节做什么</span><span class="a">做一种叫 InP（磷化铟）的特殊晶圆，相当于给芯片打"地基"——会发光的芯片只能在这种地基上盖起来，普通的硅做不了。</span></div>
+      <div class="qa"><span class="q">给下游什么</span><span class="a">把一片片光滑的衬底晶圆，交给下游拿去"长"芯片。</span></div>
+      <div class="spec">
+        <div><div class="lab">规格 · 现在</div>主流 4 英寸，6 英寸刚突破</div>
+        <div><div class="lab">规格 · 未来</div>更大尺寸（更省、更便宜）</div>
+      </div>
+      <div class="tags"><span class="lbl import">严重依赖进口</span></div>
+      <div class="vbox"><b>价值量：</b>InP 衬底占光模块整机 BOM 仅约 2%，但是"卡脖子地基"。它是<b>全链毛利最高的环节之一</b>——北京通美 InP 衬底毛利率 57.47%、住友约 58%（vs 下游组装 20-25%）。全球 InP 衬底市场 2025 约 $1.9–2.1 亿，2026 供需缺口 70%+。<span class="ptcap" style="display:inline">（招股书/Mordor/发现报告，2022–2026）</span></div>
+      <details class="pdetail"><summary>展开完整玩家数据（全球/中国份额 · 量价 · 客户 · 供应商）</summary><div class="ptwrap"><table class="pt">
+        <tr><th>玩家</th><th>区域</th><th>全球份额（量 / 价）</th><th>中国份额</th><th>主要客户（下游）</th><th>主要供应商（上游）</th></tr>
+        <tr><td><b>住友电气</b> 5802.T</td><td class="rg-h">海外</td><td>InP <b>量 ~42–60%</b>（口径分歧，全球第一）/ 价 ~$60–90M <span class="dg">估</span></td><td>高端进口主力 <span class="dg">估</span></td><td>Lumentum、Coherent、Broadcom、IQE（外延/激光厂）</td><td>铟/磷/镓（<b>镓依赖中国</b>）</td></tr>
+        <tr><td><b>AXT / 北京通美</b> AXTI</td><td class="rg-c">美资·华产</td><td>InP <b>量 ~35–36%</b>（全球第二）/ 价 衬底占 67%·$25–40M <span class="dg">估</span></td><td>中国本土最大产能（美资体系）</td><td>Osram、IQE、Coherent、Meta、Qorvo</td><td><b>自有</b>金美镓业(镓/砷/锗)+博宇 pBN 坩埚</td></tr>
+        <tr><td><b>Coherent</b> COHR</td><td class="rg-h">海外</td><td>6 英寸 InP 自用为主(captive)，商用份额小</td><td><span class="dg">data_gap</span></td><td>自用（自家 EML 激光器）</td><td>铟/磷/镓 + Oxford 刻蚀设备</td></tr>
+        <tr><td><b>JX 金属</b> 5016.T</td><td class="rg-h">海外</td><td>InP <b>量 ~13%</b>（全球第三，多次扩产）</td><td><span class="dg">data_gap</span></td><td>高速光通信器件厂</td><td>铟/磷 <span class="dg">data_gap</span></td></tr>
+        <tr><td><b>Freiberger</b></td><td class="rg-h">海外</td><td>GaAs <b>量 ~18%</b> / 价 ~$120M（2025）</td><td><span class="dg">data_gap</span></td><td>GaAs/InP 外延与器件厂</td><td>镓（约占全球镓 10%，依赖中国）</td></tr>
+        <tr><td><b>云南锗业 / 广东先导 / 中科晶电</b></td><td class="rg-c">国产</td><td>合计 <b>&lt;10%</b>（国产替代早期，产量低一个数量级）</td><td>国产替代主力（6 英寸 2025–26 起量）</td><td>源杰、光迅等国产光芯片厂</td><td>国产铟/磷/镓</td></tr>
+      </table></div></details>
+      <div class="ptcap">数据时点 2024–2026；量/价份额多家口径并存，"价"维多为估算，缺口处标 data_gap。出处：北京通美招股书、Mordor、businessresearchinsights、AXT 8-K、发现报告。</div>
+    </div>
+
+    <!-- 2 光芯片 -->
+    <div class="card">
+      <span class="stamp">截至 2026-06</span>
+      <h3>② 光芯片（会发光的芯片）</h3>
+      <div class="seat">中游 · 整条链的"发动机"</div>
+      <div class="illus">
+        <figure><svg viewBox="0 0 220 104">
+          <rect x="36" y="34" width="124" height="40" rx="3" fill="#eef1f6" stroke="#5b6472" stroke-width="1.5"/>
+          <rect x="42" y="40" width="50" height="28" fill="#dfe6f0" stroke="#5b6472"/><text x="67" y="57" font-size="8" text-anchor="middle" fill="#3a4663">DFB 激光区</text>
+          <rect x="96" y="40" width="58" height="28" fill="#e7dff0" stroke="#5b6472"/><text x="125" y="57" font-size="8" text-anchor="middle" fill="#5a3e7a">EA 调制区</text>
+          <path d="M160 54 q10 -7 20 0 q10 7 20 0" stroke="#c4623f" stroke-width="2" fill="none"/><polygon points="202,54 194,50 194,58" fill="#c4623f"/>
+          <line x1="60" y1="74" x2="60" y2="82" stroke="#5b6472"/><line x1="98" y1="74" x2="98" y2="82" stroke="#5b6472"/><line x1="136" y1="74" x2="136" y2="82" stroke="#5b6472"/>
+          <text x="110" y="26" font-size="9" text-anchor="middle" fill="#5b6472">电信号进 → 激光出（EML）</text>
+        </svg><figcaption><span class="tag tg-r">实物结构</span>EML 芯片：激光区 + 调制区</figcaption></figure>
+        <figure><svg viewBox="0 0 220 104">
+          <rect x="20" y="44" width="32" height="22" rx="3" fill="#dfe6f0" stroke="#5b6472"/><text x="36" y="59" font-size="10" text-anchor="middle" fill="#3a4663">电</text>
+          <line x1="56" y1="55" x2="82" y2="55" stroke="#5b6472" stroke-width="2"/><polygon points="84,55 76,51 76,59" fill="#5b6472"/>
+          <circle cx="118" cy="55" r="19" fill="#f3e3dd" stroke="#c4623f" stroke-width="1.5"/><text x="118" y="59" font-size="9" text-anchor="middle" fill="#9a4a32">发动机</text>
+          <g stroke="#e0a000" stroke-width="2"><line x1="142" y1="55" x2="170" y2="55"/><line x1="139" y1="44" x2="160" y2="36"/><line x1="139" y1="66" x2="160" y2="74"/></g><polygon points="172,55 164,51 164,59" fill="#e0a000"/>
+          <text x="110" y="24" font-size="9" text-anchor="middle" fill="#5b6472">把"电"变成"光"的发动机</text>
+        </svg><figcaption><span class="tag tg-c">概念类比</span>光信号的发动机：电 → 光</figcaption></figure>
+      </div>
+      <div class="qa"><span class="q">这个环节做什么</span><span class="a">做真正会发激光的小芯片，把"电信号"变成"光信号"——这是光模块的发动机。最关键的是一种叫 EML 的高速激光芯片。</span></div>
+      <div class="qa"><span class="q">给下游什么</span><span class="a">把激光器芯片交给下游，去封装成完整的光模块。</span></div>
+      <div class="spec">
+        <div><div class="lab">规格 · 现在</div>单颗 100G 已量产；200G 在送样</div>
+        <div><div class="lab">规格 · 未来</div>200G 放量；更远走"硅光 / CPO"</div>
+      </div>
+      <div class="tags"><span class="lbl import">严重依赖进口（25G+ 国产化 ~10%）</span></div>
+      <div class="vbox"><b>价值量：</b>光芯片占光模块 BOM <b>40–70%</b>（高端 800G/1.6T 达 60–70%），EML 单品价值占比 &gt;30%——<b>全链利润最丰厚的环节</b>，"上游芯片吃肉、下游模块喝汤"：上游芯片厂毛利 Broadcom ~68%、源杰高端放量回升，vs 模块组装净利仅 20–40%。<b>高速 EML/200G EML 是定价权最强的卡点</b>（NVIDIA 预订顶级 EML 产能至 2027 后）。全球有源激光芯片市场 2025 约 $30–42 亿。<span class="ptcap" style="display:inline">（中证鹏元/灼识/photoncap，2024–2026）</span></div>
+      <details class="pdetail"><summary>展开完整玩家数据（全球/中国份额 · 量价 · 客户 · 供应商）</summary><div class="ptwrap"><table class="pt">
+        <tr><th>玩家</th><th>区域</th><th>全球份额（量 / 价）</th><th>中国份额</th><th>主要客户</th><th>主要供应商</th></tr>
+        <tr><td><b>Lumentum</b> LITE</td><td class="rg-h">海外</td><td>VCSEL <b>~42–50%</b>；<b>200G EML 唯一量产、全球 ~50–60%</b></td><td>中国高速 EML 外采主力</td><td>中际旭创、新易盛、Coherent；<b>NVIDIA 预订产能</b></td><td>IQE 外延 + 住友 InP 衬底</td></tr>
+        <tr><td><b>Coherent</b> COHR</td><td class="rg-h">海外</td><td>收发模块 ~25%；InP 激光累计 &gt;2.5 亿颗；VCSEL 第二 ~37%</td><td>同上（双寡头）</td><td>中际旭创、新易盛、Cisco；NVIDIA</td><td>住友/AXT InP + 自有 6 英寸 IDM</td></tr>
+        <tr><td><b>三菱</b> 6503 / <b>住友</b> 5802</td><td class="rg-h">海外</td><td>EML 五寡头（100G/200G）；份额 <span class="dg">data_gap</span></td><td>供中国头部模块厂</td><td>中际旭创、新易盛、华为</td><td>住友/JX InP 衬底（IDM）</td></tr>
+        <tr><td><b>源杰科技</b> 688498</td><td class="rg-c">国产</td><td>激光器芯片全球第 6 <b>~3–8%</b>；硅光 CW 光源全球第 2 <b>~23.6%</b></td><td>国内高速 DFB/CW <b>龙头</b></td><td><b>中际旭创（占其营收 53%）</b>、华为、中兴</td><td>住友/AXT InP + 自有 MOCVD 外延</td></tr>
+        <tr><td><b>光迅科技</b> 002281</td><td class="rg-c">国产</td><td>全球光器件 <b>~5.8–6.8%</b>（第 4）；唯一量产 25G EML</td><td>自主可控代表，自给 &gt;60%</td><td>国内 CSP、运营商、华为/中兴</td><td>自有 6 英寸 InP 产线 + 外采</td></tr>
+        <tr><td><b>长光华芯</b> 688048 / <b>仕佳</b> 688313 / <b>云岭</b>(华工参股)</td><td class="rg-c">国产</td><td>长光=高功率激光国内第一、100G EML 导入；仕佳=PLC/CW；云岭=中低端 EML</td><td>国产替代主力（光通信芯片份额仍小）</td><td>中际旭创、天孚、华工正源、中兴</td><td>自有外延 + 外采 InP</td></tr>
+        <tr><td><b>中际旭创自研硅光</b> 300308 / <b>Intel</b></td><td>国产+海外</td><td>硅光：Intel 全球第一 ~21.5%；旭创 1.6T <b>75% 用硅光</b>（自用）</td><td>旭创硅光自用为主</td><td>自用 / 云厂</td><td>硅光代工 Tower / GF / 台积电</td></tr>
+      </table></div></details>
+      <div class="ptcap">数据时点 2024–2026；海外厂 EML 细分收入多未单列，国产厂"中国份额%"多 data_gap。出处：源杰/光迅年报、灼识咨询、photoncap、Coherent 8-K、Yole。</div>
+    </div>
+
+    <!-- 2b DSP 电芯片 -->
+    <div class="card" style="border-color:#f3cccc">
+      <span class="stamp">截至 2026-06</span>
+      <h3>②′ 电芯片 DSP（光模块的"大脑/校对官"）★</h3>
+      <div class="seat">中游 · 给畸变信号纠错的数字芯片</div>
+      <div class="illus">
+        <figure><svg viewBox="0 0 220 104">
+          <rect x="44" y="28" width="112" height="48" rx="3" fill="#eef1f6" stroke="#5b6472" stroke-width="1.5"/>
+          <text x="100" y="40" font-size="8" text-anchor="middle" fill="#3a4663">DSP（PAM4 / SerDes）</text>
+          <g stroke="#5b6472"><line x1="56" y1="50" x2="56" y2="66"/><line x1="72" y1="50" x2="72" y2="66"/><line x1="88" y1="50" x2="88" y2="66"/><line x1="104" y1="50" x2="104" y2="66"/><line x1="120" y1="50" x2="120" y2="66"/><line x1="136" y1="50" x2="136" y2="66"/></g>
+          <g fill="#e0a000"><rect x="50" y="76" width="6" height="5"/><rect x="62" y="76" width="6" height="5"/><rect x="74" y="76" width="6" height="5"/><rect x="86" y="76" width="6" height="5"/></g>
+          <text x="100" y="18" font-size="9" text-anchor="middle" fill="#5b6472">3nm 先进制程 · 单颗 6–8W</text>
+        </svg><figcaption><span class="tag tg-r">实物结构</span>PAM4 DSP 芯片（多通道 SerDes）</figcaption></figure>
+        <figure><svg viewBox="0 0 220 104">
+          <path d="M14 70 q8 -28 16 0 q8 28 16 0 q8 -28 16 0" stroke="#cc4125" stroke-width="2" fill="none"/><text x="40" y="88" font-size="8" text-anchor="middle" fill="#9a4a32">畸变信号</text>
+          <rect x="86" y="42" width="48" height="30" rx="6" fill="#f3e3dd" stroke="#c4623f" stroke-width="1.5"/><text x="110" y="61" font-size="9" text-anchor="middle" fill="#9a4a32">校对官</text>
+          <line x1="74" y1="57" x2="84" y2="57" stroke="#5b6472" stroke-width="2"/><polygon points="86,57 78,53 78,61" fill="#5b6472"/>
+          <line x1="150" y1="57" x2="206" y2="57" stroke="#46663f" stroke-width="2"/><polygon points="160,57 152,53 152,61" fill="#46663f"/><text x="184" y="50" font-size="8" text-anchor="middle" fill="#46663f">整形纠错</text>
+        </svg><figcaption><span class="tag tg-c">概念类比</span>把畸变信号"整形纠错"的校对官</figcaption></figure>
+      </div>
+      <div class="qa"><span class="q">这个环节做什么</span><span class="a">光信号跑几百米会变形，DSP 是模块里的"超级校对官"：发送端编码、接收端把畸变信号重新整形纠错，恢复成干净的 0 和 1。</span></div>
+      <div class="qa"><span class="q">给下游什么</span><span class="a">和光芯片一起装进光模块，是模块里单价仅次于激光器的电芯片。</span></div>
+      <div class="spec">
+        <div><div class="lab">规格 · 现在</div>800G DSP 约 $80–100、6–8W</div>
+        <div><div class="lab">规格 · 未来</div>3nm 1.6T（Ara/Sian3）；LPO 去 DSP 省电</div>
+      </div>
+      <div class="tags"><span class="lbl import">严重依赖进口（国产化&lt;10%）</span></div>
+      <div class="vbox"><b>价值量：</b>DSP 占光模块 BOM <b>20–30%</b>，是模块里<b>单价最高的电芯片</b>（仅次于激光器）；单价 800G 约 $80–100。<b>毛利极高</b>（博通 ~68%、Marvell ~50–60%），海外<b>双寡头垄断盈利池</b>。oDSP 市场 2024 约 $21 亿 → 2027 约 $65 亿（CAGR ~49%）。<span class="ptcap" style="display:inline">（点石行研/LightCounting，2026）</span></div>
+      <details class="pdetail"><summary>展开完整玩家数据（全球/中国份额 · 量价 · 客户 · 供应商）</summary><div class="ptwrap"><table class="pt">
+        <tr><th>玩家</th><th>区域</th><th>全球份额（量 / 价）</th><th>中国份额</th><th>主要客户</th><th>主要供应商</th></tr>
+        <tr><td><b>Marvell</b> MRVL（含 Inphi）</td><td class="rg-h">海外</td><td>oDSP <b>全球第一 ~60–70%</b>；3nm Ara(1.6T)、Spica(800G)</td><td>中国主导（估 50–70%）<span class="dg">data_gap</span></td><td><b>中际旭创（主采）</b>、Coherent、微软/谷歌</td><td>台积电 3nm（N3）</td></tr>
+        <tr><td><b>Broadcom</b> AVGO</td><td class="rg-h">海外</td><td>oDSP <b>第二 ~20–30%</b>（与 Marvell 合计 85–95%）；Sian3 3nm</td><td>~20–30%（估）<span class="dg">data_gap</span></td><td><b>新易盛</b>、NVIDIA 供应链（Sian2 标准件）</td><td>台积电 3nm + 自产激光器</td></tr>
+        <tr><td><b>MaxLinear / Credo / Semtech / MACOM</b></td><td class="rg-h">海外</td><td>第三梯队 ~10%；Semtech/MACOM 主攻 LPO 模拟前端(去 DSP)</td><td>供华工/光迅/剑桥做替代</td><td>华工、光迅、剑桥、北美 CPO/液冷模块</td><td>台积电体系</td></tr>
+        <tr><td><b>橙科微电子</b>（未上市，前博通团队）</td><td class="rg-c">国产</td><td><b>国产 PAM4 DSP 标杆</b>：400G 量产、800G 验证出货、1.6T 在研；全球份额极小</td><td>国产替代主力（整体国产化 &lt;10%、800G/1.6T &lt;5%）</td><td>中际旭创、新易盛、剑桥科技</td><td>中芯国际 / 台积电流片</td></tr>
+        <tr><td><b>裕太微</b> 688515 / <b>华为海思</b> / <b>烽火·飞思灵</b> / 中兴微</td><td class="rg-c">国产</td><td>裕太微=A 股稀缺纯光 DSP（高端送样）；海思/中兴=自用；烽火=相干 DSP 主力</td><td>高端量产≈0（送样/自用）；相干自给 &lt;8%</td><td>模块厂（验证）/ 运营商 / 自用</td><td>国内代工（中芯国际等）</td></tr>
+      </table></div></details>
+      <div class="ptcap">数据时点 2026；海外厂 oDSP 收入均未单列（公司综合毛利代替），份额为行业口径估算；国产多为送样/自用，量价拆分 data_gap。出处：点石行研、东方财富 oDSP 清单、Marvell/博通 8-K。</div>
+    </div>
+
+    <!-- 3 无源 -->
+    <div class="card">
+      <span class="stamp">截至 2026-06</span>
+      <h3>③ 无源光芯片</h3>
+      <div class="seat">中游 · 不发光，负责"分路/合并"</div>
+      <div class="illus">
+        <figure><svg viewBox="0 0 220 104">
+          <text x="110" y="14" font-size="9" text-anchor="middle" fill="#5b6472">PLC 波导：1 路进 → 多路出</text>
+          <rect x="22" y="22" width="176" height="62" rx="4" fill="#eef1f6" stroke="#5b6472"/>
+          <g stroke="#3a4663" stroke-width="2" fill="none">
+            <line x1="30" y1="53" x2="74" y2="53"/>
+            <line x1="74" y1="53" x2="104" y2="38"/><line x1="74" y1="53" x2="104" y2="68"/>
+            <line x1="104" y1="38" x2="132" y2="31"/><line x1="104" y1="38" x2="132" y2="45"/>
+            <line x1="104" y1="68" x2="132" y2="61"/><line x1="104" y1="68" x2="132" y2="75"/>
+            <line x1="132" y1="31" x2="190" y2="31"/><line x1="132" y1="45" x2="190" y2="45"/><line x1="132" y1="61" x2="190" y2="61"/><line x1="132" y1="75" x2="190" y2="75"/>
+          </g>
+        </svg><figcaption><span class="tag tg-r">实物结构</span>PLC/AWG 波导分路树</figcaption></figure>
+        <figure><svg viewBox="0 0 220 104">
+          <rect x="14" y="46" width="42" height="14" rx="2" fill="#e7c8bb" stroke="#c4623f"/><text x="35" y="42" font-size="8" text-anchor="middle" fill="#9a4a32">一条道</text>
+          <g stroke="#c4623f" stroke-width="3" fill="none">
+            <path d="M56 53 L120 30"/><path d="M56 53 L120 46"/><path d="M56 53 L120 60"/><path d="M56 53 L120 76"/>
+          </g>
+          <g fill="#c4623f"><polygon points="122,29 113,27 116,34"/><polygon points="122,45 114,42 114,50"/><polygon points="122,60 114,56 114,64"/><polygon points="122,76 113,72 116,79"/></g>
+          <text x="150" y="56" font-size="9" text-anchor="middle" fill="#5b6472">多车道</text>
+          <text x="110" y="98" font-size="9" text-anchor="middle" fill="#5b6472">像立交桥：把光分流 / 并道</text>
+        </svg><figcaption><span class="tag tg-c">概念类比</span>光的"立交桥"：分流与合波</figcaption></figure>
+      </div>
+      <div class="qa"><span class="q">这个环节做什么</span><span class="a">做不发光、但能把光"分流、并道"的芯片，像光信号的立交桥。把多路光合到一根纤里，能传更多数据。</span></div>
+      <div class="qa"><span class="q">给下游什么</span><span class="a">把分路/合波芯片交给下游做器件和模块。</span></div>
+      <div class="spec">
+        <div><div class="lab">规格 · 现在</div>分路器、AWG 已成熟</div>
+        <div><div class="lab">规格 · 未来</div>CPO 时代的多波长合波是关键</div>
+      </div>
+      <div class="tags"><span class="lbl mature">国产较成熟</span></div>
+      <div class="vbox"><b>价值量：</b>无源芯片是<b>高毛利、强卡位</b>环节（无源毛利 60–70% vs 下游组装 20–25%）。AI/CPO 把波分复用（AWG）、薄膜铌酸锂调制器推向新增高价值盈利池；国产已在 PLC 分路器、CW 光源取得全球领先。<span class="ptcap" style="display:inline">（券商深度/各公司年报，2025）</span></div>
+      <details class="pdetail"><summary>展开完整玩家数据（全球/中国份额 · 量价 · 客户 · 供应商）</summary><div class="ptwrap"><table class="pt">
+        <tr><th>玩家</th><th>区域</th><th>全球份额（量 / 价）</th><th>中国份额</th><th>主要客户</th><th>主要供应商</th></tr>
+        <tr><td><b>仕佳光子</b> 688313</td><td class="rg-c">国产</td><td><b>PLC 分路器全球领先（&gt;30%）</b>；AWG 为公司最大营收品类</td><td>国内 PLC/AWG <b>龙头</b></td><td>国内外光模块厂、电信接入网</td><td>自有产线 + 外采 InP/SiO₂ 衬底</td></tr>
+        <tr><td><b>光库科技</b> 300620</td><td class="rg-c">国产</td><td><b>TFLN 薄膜铌酸锂调制器全球目标 ~25%</b>，国内唯一量产（全球仅 3 家）</td><td>国内<b>绝对领先</b></td><td>中际旭创、Ciena、Intel、Cisco</td><td><b>济南晶正（LN 晶圆全球 78%）</b>、上海新硅</td></tr>
+        <tr><td><b>NTT / NeoPhotonics</b>(Lumentum)</td><td class="rg-h">海外</td><td><b>无热 AWG 全球 ~70%</b>（NTT+NeoPhotonics）；AWG 前五 ~64%</td><td>高端电信 AWG 进口主力</td><td>光模块/相干通信设备厂</td><td>石英/玻璃 PLC 晶圆</td></tr>
+      </table></div></details>
+      <div class="ptcap">数据时点 2025；量份额多为定性/估算，标 data_gap。出处：仕佳/光库年报、QYResearch AWG、银河/国联证券。</div>
+    </div>
+
+    <!-- 4 器件 -->
+    <div class="card">
+      <span class="stamp">截至 2026-06</span>
+      <h3>④ 光器件 / 封装</h3>
+      <div class="seat">中游偏下 · 把芯片变成能用的零件</div>
+      <div class="illus">
+        <figure><svg viewBox="0 0 220 104">
+          <text x="110" y="14" font-size="9" text-anchor="middle" fill="#5b6472">激光器 + 透镜 + 光纤尾纤</text>
+          <rect x="34" y="34" width="48" height="36" rx="3" fill="#dfe6f0" stroke="#5b6472" stroke-width="1.5"/>
+          <rect x="44" y="46" width="14" height="12" fill="#e7dff0" stroke="#5b6472"/><text x="51" y="80" font-size="7.5" text-anchor="middle" fill="#3a4663">芯片</text>
+          <ellipse cx="90" cy="52" rx="7" ry="13" fill="#cfe0e8" stroke="#5b6472"/><text x="90" y="80" font-size="7.5" text-anchor="middle" fill="#3a4663">透镜</text>
+          <line x1="98" y1="52" x2="194" y2="52" stroke="#e0a000" stroke-width="3"/><text x="150" y="44" font-size="8" text-anchor="middle" fill="#9a7a00">光纤</text>
+          <line x1="46" y1="70" x2="46" y2="78" stroke="#5b6472"/><line x1="70" y1="70" x2="70" y2="78" stroke="#5b6472"/>
+        </svg><figcaption><span class="tag tg-r">实物结构</span>TOSA 封装：芯片 + 透镜 + 尾纤</figcaption></figure>
+        <figure><svg viewBox="0 0 220 104">
+          <rect x="20" y="46" width="24" height="16" fill="#dfe6f0" stroke="#5b6472"/><text x="32" y="40" font-size="8" text-anchor="middle" fill="#3a4663">裸芯片</text>
+          <line x1="48" y1="54" x2="74" y2="54" stroke="#5b6472" stroke-width="2"/><polygon points="76,54 68,50 68,58" fill="#5b6472"/>
+          <rect x="96" y="36" width="62" height="36" rx="6" fill="#f3e3dd" stroke="#c4623f" stroke-width="1.5"/>
+          <rect x="106" y="48" width="16" height="12" fill="#e7c8bb" stroke="#c4623f"/>
+          <line x1="158" y1="54" x2="196" y2="54" stroke="#e0a000" stroke-width="3"/>
+          <text x="127" y="30" font-size="9" text-anchor="middle" fill="#9a4a32">穿外壳 + 装接口</text>
+        </svg><figcaption><span class="tag tg-c">概念类比</span>给芯片穿"外壳"、装好接口</figcaption></figure>
+      </div>
+      <div class="qa"><span class="q">这个环节做什么</span><span class="a">做透镜、连接器、陶瓷套管这些"光的零件"，再把芯片封装成可用的器件——相当于把发动机装上外壳和接口。</span></div>
+      <div class="qa"><span class="q">给下游什么</span><span class="a">把封装好的光器件交给下游，拼成完整光模块。</span></div>
+      <div class="tags"><span class="lbl catch">国产追赶中</span><span class="lbl mature" style="margin-left:0">部分成熟</span></div>
+      <div class="vbox"><b>价值量：</b>FAU 光纤阵列、光引擎封装、MPO/MT 插芯是 <b>AI/CPO 新增的高价值盈利池</b>；天孚器件综合毛利 ~52%（链上最高）。国产已在陶瓷插芯、FAU/光引擎取得全球领先甚至独家卡位。<span class="ptcap" style="display:inline">（国金/前瞻/各公司年报，2025）</span></div>
+      <details class="pdetail"><summary>展开完整玩家数据（全球/中国份额 · 量价 · 客户 · 供应商）</summary><div class="ptwrap"><table class="pt">
+        <tr><th>玩家</th><th>区域</th><th>全球份额（量 / 价）</th><th>中国份额</th><th>主要客户</th><th>主要供应商</th></tr>
+        <tr><td><b>天孚通信</b> 300394</td><td class="rg-c">国产</td><td>FAU/隔离器全球 ~30%；<b>唯一进英伟达 CPO 供应链的 FAU 供应商</b></td><td>国内 FAU <b>绝对龙头</b></td><td><b>英伟达 CPO 光引擎</b>、中际旭创、北美</td><td>玻璃/光纤 + 参股国家信息光电子创新中心</td></tr>
+        <tr><td><b>三环集团</b> 300408</td><td class="rg-c">国产</td><td><b>陶瓷插芯/套筒全球 ~70%</b>（绝对龙头）；MT 插芯参与全球前五</td><td>国内第一（三环/富士康/太辰前三占 80%+ 产能）</td><td>太辰光、康宁、Kyocera、模块厂</td><td><b>自制</b>氧化锆陶瓷粉体（一体化）</td></tr>
+        <tr><td><b>太辰光</b> 300570</td><td class="rg-c">国产</td><td>MPO 连接器主力；保偏 MPO/Shuffle box 卡位 CPO</td><td>国内 MPO 主力</td><td><b>康宁（占其营收 70%+）</b>→ 间接供英伟达/谷歌</td><td>自制氧化锆陶瓷（收购和川粉体）</td></tr>
+        <tr><td><b>康宁</b> GLW</td><td class="rg-h">海外</td><td>MPO/光纤连接系统龙头；光通信分部 2025 ~$60 亿（+29%）</td><td>经太辰光等本土 ODM</td><td>英伟达、微软、AWS、谷歌、Meta</td><td><b>太辰光（MT 插芯 ODM）</b>、US Conec、自产光纤</td></tr>
+        <tr><td><b>US Conec</b>（未上市）</td><td class="rg-h">海外</td><td>MPO 连接器全球 ~18%；MT 插芯全球前五 ~61.5%</td><td>高端 MT 插芯进口主力</td><td>光模块/连接器厂、康宁</td><td>PPS 工程塑料、精密导针</td></tr>
+      </table></div></details>
+      <div class="ptcap">数据时点 2025；私营/集团内细分多 data_gap。出处：国金证券太辰光、三环年报、康宁财报、QYResearch MT ferrule。</div>
+    </div>
+
+    <!-- 5 模块 -->
+    <div class="card">
+      <span class="stamp">截至 2026-06</span>
+      <h3>⑤ 光模块成品</h3>
+      <div class="seat">下游 · 你最常听到的那些公司</div>
+      <div class="illus">
+        <figure><svg viewBox="0 0 220 104">
+          <text x="112" y="13" font-size="9" text-anchor="middle" fill="#5b6472">模块内部：光芯片 + DSP + 金手指</text>
+          <rect x="26" y="22" width="176" height="62" rx="4" fill="#eef1f6" stroke="#5b6472"/>
+          <g fill="#e0a000"><rect x="26" y="34" width="7" height="5"/><rect x="26" y="43" width="7" height="5"/><rect x="26" y="52" width="7" height="5"/><rect x="26" y="61" width="7" height="5"/></g>
+          <rect x="44" y="30" width="40" height="20" fill="#dfe6f0" stroke="#5b6472"/><text x="64" y="43" font-size="8" text-anchor="middle" fill="#3a4663">发射 TOSA</text>
+          <rect x="44" y="56" width="40" height="20" fill="#e7dff0" stroke="#5b6472"/><text x="64" y="69" font-size="8" text-anchor="middle" fill="#5a3e7a">接收 ROSA</text>
+          <rect x="92" y="40" width="44" height="26" fill="#d5e8d4" stroke="#5b6472"/><text x="114" y="56" font-size="8" text-anchor="middle" fill="#3a663a">DSP 芯片</text>
+          <line x1="172" y1="42" x2="200" y2="42" stroke="#e0a000" stroke-width="3"/><line x1="172" y1="64" x2="200" y2="64" stroke="#e0a000" stroke-width="3"/>
+        </svg><figcaption><span class="tag tg-r">实物结构</span>光模块内部：TOSA/ROSA/DSP</figcaption></figure>
+        <figure><svg viewBox="0 0 220 104">
+          <rect x="78" y="34" width="64" height="40" rx="7" fill="#f3e3dd" stroke="#c4623f" stroke-width="1.5"/><text x="110" y="50" font-size="9" text-anchor="middle" fill="#9a4a32">翻译器</text><text x="110" y="63" font-size="8" text-anchor="middle" fill="#9a4a32">电 ↔ 光</text>
+          <text x="34" y="50" font-size="9" text-anchor="middle" fill="#3a4663">电</text>
+          <g stroke="#5b6472" stroke-width="2"><line x1="44" y1="48" x2="74" y2="48"/><line x1="74" y1="60" x2="44" y2="60"/></g><polygon points="76,48 68,44 68,52" fill="#5b6472"/><polygon points="42,60 50,56 50,64" fill="#5b6472"/>
+          <text x="186" y="50" font-size="9" text-anchor="middle" fill="#9a7a00">光</text>
+          <g stroke="#e0a000" stroke-width="2"><line x1="146" y1="48" x2="176" y2="48"/><line x1="176" y1="60" x2="146" y2="60"/></g><polygon points="178,48 170,44 170,52" fill="#e0a000"/><polygon points="144,60 152,56 152,64" fill="#e0a000"/>
+        </svg><figcaption><span class="tag tg-c">概念类比</span>电↔光 双向"翻译盒"</figcaption></figure>
+      </div>
+      <div class="qa"><span class="q">这个环节做什么</span><span class="a">把光芯片、器件组装成一个完整的"电光翻译盒"，插在交换机/AI 服务器上用。技术已经成熟，比的是规模和交付。</span></div>
+      <div class="qa"><span class="q">给下游什么</span><span class="a">直接卖给云厂、做 AI 服务器/交换机的客户。</span></div>
+      <div class="spec">
+        <div><div class="lab">规格 · 现在</div>800G 主流，1.6T 临近商用</div>
+        <div><div class="lab">规格 · 未来</div>1.6T 放量，3.2T 预研</div>
+      </div>
+      <div class="tags"><span class="lbl mature">国产成熟 · 全球领先</span></div>
+      <div class="vbox"><b>价值量：</b>全球光模块市场 2025 约 <b>$230 亿</b>（数通 ~$170 亿，+60%）。但"成品组装"自留增值有限——核心利润被上游光芯片与 DSP 拿走（"中国拿下全球 7 席、利润仍被芯片拿走"）。高速模块毛利 <b>45–52%</b>（旭创 42.6%、新易盛 47.8%）。盈利池：仅旭创+新易盛 2025 归母净利合计约 <b>203 亿元</b>。<span class="ptcap" style="display:inline">（LightCounting/各公司年报，2025–2026）</span></div>
+      <details class="pdetail"><summary>展开完整玩家数据（全球/中国份额 · 量价 · 客户 · 供应商）</summary><div class="ptwrap"><table class="pt">
+        <tr><th>玩家</th><th>区域</th><th>全球份额（量 / 价）</th><th>中国份额</th><th>主要客户</th><th>主要供应商</th></tr>
+        <tr><td><b>中际旭创</b> 300308</td><td class="rg-c">国产</td><td><b>全球第一 ~23.4%</b>（收入）；800G 量 ~40%；1.6T 50–70%</td><td>国内龙头（境外收入 90.6%）</td><td><b>英伟达（1.6T ~80%）</b>、谷歌、Meta、AWS、微软（前五占 76%）</td><td>DSP=Marvell/博通；EML=Coherent/Lumentum+自研硅光；器件=天孚</td></tr>
+        <tr><td><b>新易盛</b> 300502</td><td class="rg-c">国产</td><td><b>全球第三</b>；800G 量 ~25–30%；英伟达 800G ~40%</td><td>国内第二</td><td><b>AWS（占其 60–70%）</b>、英伟达、Meta、微软、中兴</td><td>DSP=博通/Marvell；EML 外购；收购 Alpine 补硅光</td></tr>
+        <tr><td><b>Coherent</b> COHR</td><td class="rg-h">海外</td><td><b>全球第二</b>（收入）；800G 早期领先</td><td>低（在华主供光芯片）</td><td>英伟达、北美云厂、Cisco</td><td>自产 InP/EML；DSP=Marvell/博通</td></tr>
+        <tr><td><b>华为 / 海信宽带 / 光迅 002281 / 华工 000988</b></td><td class="rg-c">国产</td><td>LightCounting TOP10 多席（<b>中国合计占全球 ~70%</b>，2025&gt;75%）</td><td>国内领先（电信+数通）</td><td>运营商、国内云厂(BAT/字节)、自用</td><td>DSP 外购 Marvell/博通；光芯片自研+外采</td></tr>
+        <tr><td><b>Fabrinet</b> FN（代工）/ <b>Cisco</b> / 索尔思</td><td class="rg-h">海外+国产</td><td>Fabrinet=代工龙头（非品牌）；Cisco 相干可插拔 ~19.8%</td><td>不适用 / 低</td><td>Fabrinet 为 Coherent/Cisco/NVIDIA 生态代工</td><td>物料由品牌客户指定（DSP/光芯片）</td></tr>
+      </table></div></details>
+      <div class="ptcap">数据时点 2025–2026；LightCounting 完整份额 % 为付费，逐家量份额多为行业纪要估算；海外厂成品非独立披露分部，标 data_gap。出处：LightCounting、旭创/新易盛/光迅/华工年报、Coherent/Cisco/Fabrinet SEC。</div>
+    </div>
+
+    <h3 class="serif" style="font-size:21px;margin:30px 0 4px">利润地图：一个光模块卖出去，钱怎么分？</h3>
+    <p style="color:var(--muted);font-size:14.5px;margin:0 0 6px">看一条链值不值得关注，先看钱被谁赚走。光模块的成本里，材料占了约 <b>75%</b>；而材料里，<b>芯片占了模块成本的 60–70%</b>，其中"光芯片 + 光器件"约 <b>50%</b> 是最大的一块。再看各环节赚钱的能力（毛利率）——越往上游越厚：</p>
+    <div class="mg">
+      <div class="r"><span class="nm">光芯片</span><span class="track"><i style="width:83%"></i></span><span class="v">约 50% · 最厚</span></div>
+      <div class="r"><span class="nm">无源器件</span><span class="track"><i style="width:66%"></i></span><span class="v">约 40%</span></div>
+      <div class="r"><span class="nm">模组组装</span><span class="track"><i style="width:41%"></i></span><span class="v">约 25% · 最薄</span></div>
+    </div>
+    <div class="moneyline"><b>一句话结论：</b>　中国做了全球约七成的光模块，但<b>最厚的利润被上游光芯片（目前主要是海外）拿走</b>了——这就是"中国拿下全球七席、利润却被芯片赚走"的来由，也是这条链未来最大的看点：<b>利润能不能、多快往国产上游迁。</b><span class="stamp" style="position:static;margin-left:6px">（截至 2026-06）</span></div>
+  </section>
+
+  <!-- Phase 2 -->
+  <section>
+<span id="nav-evo"></span><div class="snum">02 / 未来演变</div>
+    <h2 class="serif">站在今天，这条链会往哪走</h2>
+    <p class="intro">看懂一条链，不能只看现在。下面四个角度，是站在 2026 年 6 月往前看——已发生的趋势会标"确定性高"，还没发生的预判会标"确定性低，是猜测不是事实"。</p>
+
+    <div class="angles">
+      <div><h4><span class="n">①</span> 技术往哪走</h4><p>速率从 800G → 1.6T → 3.2T 一路爬；路线上从分立的 EML 激光器，走向"硅光"和"CPO"（把光器件直接封装到主芯片旁边，更省电）。CPO 大约 2027 年开始商用。<span class="conf">确定性 中</span></p></div>
+      <div><h4><span class="n">②</span> 价值往哪迁</h4><p>钱会继续从"下游组装"向"上游光芯片 / 材料"迁移——越往上越难、越值钱。谁能吃下上游，谁就拿走更厚的利润。<span class="conf">确定性 中</span></p></div>
+      <div><h4><span class="n">③</span> 新瓶颈在哪</h4><p>未来两三年最紧张的是高速光芯片、CW 光源、InP 衬底——海外产能已被预订到 2027 年。国产替代追赶的速度，决定这些瓶颈什么时候解开。<span class="conf">确定性 高</span></p></div>
+      <div><h4><span class="n">④</span> 格局怎么变</h4><p>海外锁产能，反而给国产替代打开窗口；同时 CPO 可能让做主芯片的大厂更深地介入光环节，搅动现有分工。<span class="conf">确定性 中</span></p></div>
+    </div>
+
+    <div class="subh">技术路线谱系：光是怎么一代代演进的</div>
+    <p class="subnote">把"技术往哪走"画成谱系——从机柜内的铜线，一路演进到把光封进芯片旁边。每代解决的是同一个问题：速率翻倍后，怎么又快又省电地把信号传出去。（截至 2026-06）</p>
+    <div class="lin-gen">
+      <div class="g"><div class="yr">长期 · 机柜内</div><div class="nm">铜连接 DAC</div><div class="ds">最短距离直接用铜线，省电省钱、最可靠。</div><span class="mat m-main">仍是主力</span></div>
+      <div class="ar">→</div>
+      <div class="g"><div class="yr">2023– · 主力</div><div class="nm">可插拔光模块</div><div class="ds">带 DSP 芯片的标准热插拔模块，跨机柜长距主力。800G 量产、1.6T 起量。</div><span class="mat m-main">量产主力</span></div>
+      <div class="ar">→</div>
+      <div class="g"><div class="yr">2025–27</div><div class="nm">LPO / LRO 线性</div><div class="ds">去掉 DSP 省电，1.6T 从约 30W 降到约 10W，保留可插拔。</div><span class="mat m-prod">出货渗透</span></div>
+      <div class="ar">→</div>
+      <div class="g"><div class="yr">2026 突破</div><div class="nm">硅光（底座）</div><div class="ds">用造芯片的工艺把光器件集成到硅片上，是 CPO 与高速模块的共同底座。</div><span class="mat m-prod">规模采用</span></div>
+      <div class="ar">→</div>
+      <div class="g"><div class="yr">2025–26 起</div><div class="nm">CPO 共封装</div><div class="ds">把光引擎搬到和交换芯片同一封装里，最省电、带宽最高。先用在交换机。</div><span class="mat m-proto">早期商用</span></div>
+      <div class="ar">→</div>
+      <div class="g"><div class="yr">2027–28+</div><div class="nm">光 I/O（进 GPU）</div><div class="ds">把光直接做进 GPU 封装，替代机柜内铜线。最前沿、最不成熟。</div><span class="mat m-lab">研发/原型</span></div>
+    </div>
+
+    <div class="subh" style="font-size:16px">光是怎么一代代演进的（每代都为解决上一代的痛点）</div>
+    <p class="subnote">技术不是凭空换的——每一代都是被上一代的"墙"逼出来的。读完这 6 段，你就能讲清"为什么从铜线一路走到把光封进芯片"。</p>
+    <div class="gen g1"><h4>第 1 代 · 铜缆 DAC（直连铜线）</h4>
+      <div class="step"><span class="k">起点</span>机柜内最便宜、最省电、最可靠的连法——直接焊一段铜线传电信号，没有"翻译官"。</div>
+      <div class="step"><span class="k">墙在哪</span>铜像"有点漏水的水管"：速率一翻倍、距离一拉长，信号衰减呈指数上升。到 224G 时无源铜只能跑约 1 米，跨机柜就废了。</div>
+      <div class="kp">关键参数：单通道 224G；无源约 1 米、有源 AEC 约 7 米；功耗近乎 0。GB200 单柜用约 5000 根铜 NVLink。截至 2025–2026</div></div>
+    <div class="gen g2"><h4>第 2 代 · 可插拔光模块 + DSP</h4>
+      <div class="step"><span class="k">上代痛点</span>铜跑不出机柜，跨机柜得用光；但光纤里信号也会变形（色散/噪声）。</div>
+      <div class="step"><span class="k">怎么解决</span>给信号配一个 DSP"超级校对官"：发送端编码驱动激光器，接收端把畸变信号重新整形纠错。可热插拔、运维友好，是过去十年主力。</div>
+      <div class="step"><span class="k">代价</span>DSP 很费电很贵：800G DSP 自己吃 6–8W、占模块功耗近一半。百万 GPU 规模下光收发就要约 180MW——逼出后面的"减 DSP"路线。</div>
+      <div class="kp">关键参数：800G 模块约 15–18W、约 17.5 pJ/bit。截至 2024–2025 主流量产</div></div>
+    <div class="gen g3"><h4>第 3 代 · LPO / LRO 线性直驱</h4>
+      <div class="step"><span class="k">上代痛点</span>AI 数据中心 95% 链路其实 &lt;500 米，光几乎没变形，却还养着费电的 DSP——大材小用。</div>
+      <div class="step"><span class="k">怎么解决</span>砍掉或减半"校对官"：LPO 彻底去 DSP、让交换芯片直接线性驱动激光器；LRO 折中只保留发送端 DSP。省电、低延迟、低成本。</div>
+      <div class="step"><span class="k">代价</span>纠错责任甩给交换芯片和系统，互通/测试更难、"谁负责调通"变模糊；1.6T 时 LPO 反而 &gt;30W、散热难，所以近期更现实的是 LRO。</div>
+      <div class="kp">关键参数：800G LPO 约 9 pJ/bit（省约 50%）；1.6T LPO 约 4W / LRO 约 10W / 全 DSP 约 16W。截至 2024–2025</div></div>
+    <div class="gen g4"><h4>第 4 代 · 硅光（底座平台）</h4>
+      <div class="step"><span class="k">上代痛点</span>线性光仍依赖难造、产能被锁死的分立 EML 激光器，继续上量降本走不动。</div>
+      <div class="step"><span class="k">怎么解决</span>用造芯片的方式造光器件——把调制器/波导/探测器用 CMOS 工艺集成到硅片上，像印芯片一样批量印。并用好造的 CW 连续激光器 + 硅光调制器，绕开难造的 EML。</div>
+      <div class="step"><span class="k">代价</span>硅本身不发光，激光要外接、耦合损耗与良率是硬骨头；高性能调制还要引入薄膜铌酸锂等新材料。硅光是"使能平台"，让后面的 CPO/光 I/O 能规模化。</div>
+      <div class="kp">关键参数：较分立约省 30–40% 功耗；是 1.6T 与 CPO/光 I/O 的底层平台。截至 2025–2026 放量</div></div>
+    <div class="gen g5"><h4>第 5 代 · CPO 共封装光</h4>
+      <div class="step"><span class="k">上代痛点</span>哪怕用了硅光，光引擎还插在面板上，电信号要从交换芯片"长途跋涉"到面板，这段电走线损耗大、费电。</div>
+      <div class="step"><span class="k">怎么解决</span>把光引擎搬到交换芯片旁、封进同一基板——电信号只走几毫米就转成光。类比：把翻译官请进 CEO 办公室，话一出口就译成光发出。</div>
+      <div class="step"><span class="k">代价</span>光引擎焊死在交换机里，坏了不能像可插拔那样单独换，维修/良率/散热是大挑战；生态封闭、供应链绑定深。</div>
+      <div class="kp">关键参数：约 6–7 pJ/bit；英伟达称 3.5× 能效、单端口低至约 9W。Quantum-X 2H2025、Spectrum-X 2H2026</div></div>
+    <div class="gen g6"><h4>第 6 代 · 光 I/O Chiplet（封装内光互联）</h4>
+      <div class="step"><span class="k">上代痛点</span>CPO 让交换机省了电，但 GPU 本身的进出口还是电——多 GPU 的 scale-up 大集群仍受电 I/O 带宽/距离限制。</div>
+      <div class="step"><span class="k">怎么解决</span>把光接口做成一颗"光 chiplet"，用标准 UCIe 接口直接贴在 GPU 旁，让芯片一出封装就是光。类比：给每个 GPU 桌上接根光纤，芯片之间"用光对话"。</div>
+      <div class="step"><span class="k">代价</span>最前沿、生态最不成熟：要芯片厂愿意在自家封装里集成第三方光 chiplet，UCIe 互操作、外置激光源、良率/热都是新课题，仍处早期爬坡。</div>
+      <div class="kp">关键参数：Ayar Labs TeraPHY 双向 8Tbps、16 波长 SuperNova 光源、UCIe 互联。截至 2025–2026 早期</div></div>
+
+    <div class="subh" style="font-size:16px">技术路线谱系图：5 条路线 × 海外来源 × 国产玩家</div>
+    <p class="subnote">下图由 <b>Graphviz 真实渲染</b>（非示意）：每条路线的海外技术锚点 + 国产玩家，<b>实线=供货(Tier1)</b>、<b>虚线=技术来源/承接(Tier2)</b>。粉色=国产光芯片/上游，蓝色=国产模组/封装，绿色=海外锚点。源文件 <code>光模块-tech-lineage.dot</code>，可用 <code>generate_techmap.py</code> 一键重生成。</p>
+    <p class="subnote">图较大，下方为<b>内嵌矢量图</b>（可横向滚动、浏览器缩放无损；本报告单文件自包含）。同目录另附独立 <code>光模块-技术路线谱系.svg</code> 与 <code>.dot</code> 源文件供复现。</p>
+    <figure style="margin:8px 0 6px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px;overflow:auto;max-height:620px">
+      <svg width="1280px"
+ viewBox="0.00 0.00 4607.00 3190.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="display:block;height:auto">
+<g id="graph0" class="graph" transform="scale(2.08333 2.08333) rotate(0) translate(4 1527)">
+<title>optical_interconnect_lineage</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-1527 2207.55,-1527 2207.55,4 -4,4"/>
+<text xml:space="preserve" text-anchor="middle" x="1101.78" y="-1500" font-family="Microsoft YaHei" font-size="20.00">光互联技术路线谱系 · 5 条路线 × 海外锚点 × 国产玩家 · 截至 2026&#45;06</text>
+<g id="clust1" class="cluster">
+<title>cluster_eml</title>
+<polygon fill="white" stroke="#3d85c6" stroke-width="2.4" points="8,-8 8,-286 591.6,-286 591.6,-8 8,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="299.8" y="-265.85" font-family="Microsoft YaHei" font-size="17.00" fill="#3d85c6">① 传统 EML 可插拔</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_sip</title>
+<polygon fill="white" stroke="#6aa84f" stroke-width="2.4" points="366.43,-294 366.43,-612 996.15,-612 996.15,-294 366.43,-294"/>
+<text xml:space="preserve" text-anchor="middle" x="681.29" y="-591.85" font-family="Microsoft YaHei" font-size="17.00" fill="#6aa84f">② 硅光（底座）</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_lpo</title>
+<polygon fill="white" stroke="#e69138" stroke-width="2.4" points="799.1,-620 799.1,-873 1455.45,-873 1455.45,-620 799.1,-620"/>
+<text xml:space="preserve" text-anchor="middle" x="1127.28" y="-852.85" font-family="Microsoft YaHei" font-size="17.00" fill="#e69138">③ LPO / LRO 线性</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_cpo</title>
+<polygon fill="white" stroke="#cc4125" stroke-width="2.4" points="1219.03,-881 1219.03,-1199 1818.75,-1199 1818.75,-881 1219.03,-881"/>
+<text xml:space="preserve" text-anchor="middle" x="1518.89" y="-1178.85" font-family="Microsoft YaHei" font-size="17.00" fill="#cc4125">④ CPO 共封装</text>
+</g>
+<g id="clust5" class="cluster">
+<title>cluster_oio</title>
+<polygon fill="white" stroke="#8e7cc3" stroke-width="2.4" points="1597.33,-1207 1597.33,-1480 2195.55,-1480 2195.55,-1207 1597.33,-1207"/>
+<text xml:space="preserve" text-anchor="middle" x="1896.44" y="-1459.85" font-family="Microsoft YaHei" font-size="17.00" fill="#8e7cc3">⑤ 光 I/O chiplet</text>
+</g>
+<g id="clust6" class="cluster">
+<title>cluster_legend</title>
+<polygon fill="white" stroke="#999999" points="17.38,-1135 17.38,-1225 941.78,-1225 941.78,-1135 17.38,-1135"/>
+<text xml:space="preserve" text-anchor="middle" x="479.58" y="-1207.7" font-family="Microsoft YaHei" font-size="14.00">图例</text>
+</g>
+<!-- a_eml -->
+<g id="node1" class="node">
+<title>a_eml</title>
+<path fill="#d5e8d4" stroke="#3d85c6" stroke-width="1.6" d="M571.6,-247.2C571.6,-247.2 343.3,-247.2 343.3,-247.2 337.3,-247.2 331.3,-241.2 331.3,-235.2 331.3,-235.2 331.3,-202.8 331.3,-202.8 331.3,-196.8 337.3,-190.8 343.3,-190.8 343.3,-190.8 571.6,-190.8 571.6,-190.8 577.6,-190.8 583.6,-196.8 583.6,-202.8 583.6,-202.8 583.6,-235.2 583.6,-235.2 583.6,-241.2 577.6,-247.2 571.6,-247.2"/>
+<text xml:space="preserve" text-anchor="middle" x="457.45" y="-225.75" font-family="Microsoft YaHei" font-size="15.00">海外：Lumentum·Coherent·三菱</text>
+<text xml:space="preserve" text-anchor="middle" x="457.45" y="-204.75" font-family="Microsoft YaHei" font-size="15.00">(EML) / Marvell·博通(DSP)</text>
+</g>
+<!-- a_sip -->
+<g id="node7" class="node">
+<title>a_sip</title>
+<path fill="#d5e8d4" stroke="#6aa84f" stroke-width="1.6" d="M976.15,-503.2C976.15,-503.2 785.35,-503.2 785.35,-503.2 779.35,-503.2 773.35,-497.2 773.35,-491.2 773.35,-491.2 773.35,-458.8 773.35,-458.8 773.35,-452.8 779.35,-446.8 785.35,-446.8 785.35,-446.8 976.15,-446.8 976.15,-446.8 982.15,-446.8 988.15,-452.8 988.15,-458.8 988.15,-458.8 988.15,-491.2 988.15,-491.2 988.15,-497.2 982.15,-503.2 976.15,-503.2"/>
+<text xml:space="preserve" text-anchor="middle" x="880.75" y="-481.75" font-family="Microsoft YaHei" font-size="15.00">海外：Intel·博通&#45;Acacia(IP)</text>
+<text xml:space="preserve" text-anchor="middle" x="880.75" y="-460.75" font-family="Microsoft YaHei" font-size="15.00">Tower·GF·台积电(代工)</text>
+</g>
+<!-- a_eml&#45;&gt;a_sip -->
+<!-- yj -->
+<g id="node2" class="node">
+<title>yj</title>
+<path fill="#f8cecc" stroke="#3d85c6" stroke-width="1.6" d="M138.18,-52C138.18,-52 44.88,-52 44.88,-52 38.88,-52 32.88,-46 32.88,-40 32.88,-40 32.88,-28 32.88,-28 32.88,-22 38.88,-16 44.88,-16 44.88,-16 138.18,-16 138.18,-16 144.18,-16 150.18,-22 150.18,-28 150.18,-28 150.18,-40 150.18,-40 150.18,-46 144.18,-52 138.18,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="91.53" y="-30.25" font-family="Microsoft YaHei" font-size="15.00">源杰 688498</text>
+</g>
+<!-- yj&#45;&gt;a_eml -->
+<g id="edge1" class="edge">
+<title>yj&#45;&gt;a_eml</title>
+<path fill="none" stroke="#3d85c6" stroke-width="1.4" stroke-dasharray="5,2" d="M150.62,-50.05C192.13,-62.6 248.66,-81.93 295.3,-106 337.27,-127.65 380.89,-158.86 412.15,-183"/>
+<polygon fill="#3d85c6" stroke="#3d85c6" stroke-width="1.4" points="409.73,-185.55 419.76,-188.94 414.03,-180.03 409.73,-185.55"/>
+<text xml:space="preserve" text-anchor="middle" x="249.18" y="-111.65" font-family="Microsoft YaHei" font-size="13.00">对标替代</text>
+</g>
+<!-- mod1 -->
+<g id="node6" class="node">
+<title>mod1</title>
+<path fill="#dae8fc" stroke="#3d85c6" stroke-width="1.6" d="M534.48,-63C534.48,-63 380.43,-63 380.43,-63 374.43,-63 368.43,-57 368.43,-51 368.43,-51 368.43,-39 368.43,-39 368.43,-33 374.43,-27 380.43,-27 380.43,-27 534.48,-27 534.48,-27 540.48,-27 546.48,-33 546.48,-39 546.48,-39 546.48,-51 546.48,-51 546.48,-57 540.48,-63 534.48,-63"/>
+<text xml:space="preserve" text-anchor="middle" x="457.45" y="-41.25" font-family="Microsoft YaHei" font-size="15.00">中际旭创·新易盛(模组)</text>
+</g>
+<!-- yj&#45;&gt;mod1 -->
+<g id="edge4" class="edge">
+<title>yj&#45;&gt;mod1</title>
+<path fill="none" stroke="#27ae60" stroke-width="1.4" d="M150.59,-35.76C205.66,-37.42 289.56,-39.96 355.57,-41.95"/>
+<polygon fill="#27ae60" stroke="#27ae60" stroke-width="1.4" points="355.46,-45.45 365.56,-42.25 355.67,-38.45 355.46,-45.45"/>
+<text xml:space="preserve" text-anchor="middle" x="249.18" y="-45.48" font-family="Microsoft YaHei" font-size="13.00">供货</text>
+</g>
+<!-- gx -->
+<g id="node3" class="node">
+<title>gx</title>
+<path fill="#f8cecc" stroke="#3d85c6" stroke-width="1.6" d="M138.18,-117C138.18,-117 44.88,-117 44.88,-117 38.88,-117 32.88,-111 32.88,-105 32.88,-105 32.88,-93 32.88,-93 32.88,-87 38.88,-81 44.88,-81 44.88,-81 138.18,-81 138.18,-81 144.18,-81 150.18,-87 150.18,-93 150.18,-93 150.18,-105 150.18,-105 150.18,-111 144.18,-117 138.18,-117"/>
+<text xml:space="preserve" text-anchor="middle" x="91.53" y="-95.25" font-family="Microsoft YaHei" font-size="15.00">光迅 002281</text>
+</g>
+<!-- gx&#45;&gt;a_eml -->
+<g id="edge2" class="edge">
+<title>gx&#45;&gt;a_eml</title>
+<path fill="none" stroke="#3d85c6" stroke-width="1.4" stroke-dasharray="5,2" d="M150.54,-115.02C191.27,-126.55 246.89,-142.85 295.3,-159 320.1,-167.28 346.8,-176.91 371.19,-186.01"/>
+<polygon fill="#3d85c6" stroke="#3d85c6" stroke-width="1.4" points="369.64,-189.17 380.23,-189.4 372.1,-182.61 369.64,-189.17"/>
+<text xml:space="preserve" text-anchor="middle" x="249.18" y="-164.65" font-family="Microsoft YaHei" font-size="13.00">承接 Almae</text>
+</g>
+<!-- hg -->
+<g id="node4" class="node">
+<title>hg</title>
+<path fill="#f8cecc" stroke="#3d85c6" stroke-width="1.6" d="M155.05,-182C155.05,-182 28,-182 28,-182 22,-182 16,-176 16,-170 16,-170 16,-158 16,-158 16,-152 22,-146 28,-146 28,-146 155.05,-146 155.05,-146 161.05,-146 167.05,-152 167.05,-158 167.05,-158 167.05,-170 167.05,-170 167.05,-176 161.05,-182 155.05,-182"/>
+<text xml:space="preserve" text-anchor="middle" x="91.53" y="-160.25" font-family="Microsoft YaHei" font-size="15.00">华工·云岭 000988</text>
+</g>
+<!-- hg&#45;&gt;a_eml -->
+<g id="edge3" class="edge">
+<title>hg&#45;&gt;a_eml</title>
+<path fill="none" stroke="#3d85c6" stroke-width="1.4" stroke-dasharray="5,2" d="M167.66,-178.03C179.49,-180.11 191.59,-182.17 203.05,-184 240.61,-189.99 281.4,-195.89 319.05,-201.09"/>
+<polygon fill="#3d85c6" stroke="#3d85c6" stroke-width="1.4" points="318.15,-204.5 328.53,-202.39 319.1,-197.56 318.15,-204.5"/>
+<text xml:space="preserve" text-anchor="middle" x="249.18" y="-203.16" font-family="Microsoft YaHei" font-size="13.00">参股云岭</text>
+</g>
+<!-- cgh -->
+<g id="node5" class="node">
+<title>cgh</title>
+<path fill="#f8cecc" stroke="#3d85c6" stroke-width="1.6" d="M153.18,-247C153.18,-247 29.88,-247 29.88,-247 23.88,-247 17.88,-241 17.88,-235 17.88,-235 17.88,-223 17.88,-223 17.88,-217 23.88,-211 29.88,-211 29.88,-211 153.18,-211 153.18,-211 159.18,-211 165.18,-217 165.18,-223 165.18,-223 165.18,-235 165.18,-235 165.18,-241 159.18,-247 153.18,-247"/>
+<text xml:space="preserve" text-anchor="middle" x="91.53" y="-225.25" font-family="Microsoft YaHei" font-size="15.00">长光华芯 688048</text>
+</g>
+<!-- a_lpo -->
+<g id="node12" class="node">
+<title>a_lpo</title>
+<path fill="#d5e8d4" stroke="#e69138" stroke-width="1.6" d="M1435.45,-771.2C1435.45,-771.2 1174.9,-771.2 1174.9,-771.2 1168.9,-771.2 1162.9,-765.2 1162.9,-759.2 1162.9,-759.2 1162.9,-726.8 1162.9,-726.8 1162.9,-720.8 1168.9,-714.8 1174.9,-714.8 1174.9,-714.8 1435.45,-714.8 1435.45,-714.8 1441.45,-714.8 1447.45,-720.8 1447.45,-726.8 1447.45,-726.8 1447.45,-759.2 1447.45,-759.2 1447.45,-765.2 1441.45,-771.2 1435.45,-771.2"/>
+<text xml:space="preserve" text-anchor="middle" x="1305.18" y="-749.75" font-family="Microsoft YaHei" font-size="15.00">海外：MACOM·Semtech(Driver/TIA)</text>
+<text xml:space="preserve" text-anchor="middle" x="1305.18" y="-728.75" font-family="Microsoft YaHei" font-size="15.00">LPO&#45;MSA(英伟达·博通)</text>
+</g>
+<!-- a_sip&#45;&gt;a_lpo -->
+<!-- xc3 -->
+<g id="node8" class="node">
+<title>xc3</title>
+<path fill="#dae8fc" stroke="#6aa84f" stroke-width="1.6" d="M528.48,-358.2C528.48,-358.2 386.43,-358.2 386.43,-358.2 380.43,-358.2 374.43,-352.2 374.43,-346.2 374.43,-346.2 374.43,-313.8 374.43,-313.8 374.43,-307.8 380.43,-301.8 386.43,-301.8 386.43,-301.8 528.48,-301.8 528.48,-301.8 534.48,-301.8 540.48,-307.8 540.48,-313.8 540.48,-313.8 540.48,-346.2 540.48,-346.2 540.48,-352.2 534.48,-358.2 528.48,-358.2"/>
+<text xml:space="preserve" text-anchor="middle" x="457.45" y="-336.75" font-family="Microsoft YaHei" font-size="15.00">中际旭创 300308</text>
+<text xml:space="preserve" text-anchor="middle" x="457.45" y="-315.75" font-family="Microsoft YaHei" font-size="15.00">自研硅光 1.6T~75%</text>
+</g>
+<!-- xys3 -->
+<g id="node9" class="node">
+<title>xys3</title>
+<path fill="#dae8fc" stroke="#6aa84f" stroke-width="1.6" d="M511.6,-423C511.6,-423 403.3,-423 403.3,-423 397.3,-423 391.3,-417 391.3,-411 391.3,-411 391.3,-399 391.3,-399 391.3,-393 397.3,-387 403.3,-387 403.3,-387 511.6,-387 511.6,-387 517.6,-387 523.6,-393 523.6,-399 523.6,-399 523.6,-411 523.6,-411 523.6,-417 517.6,-423 511.6,-423"/>
+<text xml:space="preserve" text-anchor="middle" x="457.45" y="-401.25" font-family="Microsoft YaHei" font-size="15.00">新易盛 300502</text>
+</g>
+<!-- xys3&#45;&gt;a_sip -->
+<g id="edge5" class="edge">
+<title>xys3&#45;&gt;a_sip</title>
+<path fill="none" stroke="#6aa84f" stroke-width="1.4" stroke-dasharray="5,2" d="M524.28,-415.94C587.45,-426.43 684.32,-442.53 760.98,-455.27"/>
+<polygon fill="#6aa84f" stroke="#6aa84f" stroke-width="1.4" points="760.09,-458.67 770.53,-456.85 761.24,-451.76 760.09,-458.67"/>
+<text xml:space="preserve" text-anchor="middle" x="678.48" y="-456.01" font-family="Microsoft YaHei" font-size="13.00">承接 Alpine</text>
+</g>
+<!-- gx3 -->
+<g id="node10" class="node">
+<title>gx3</title>
+<path fill="#f8cecc" stroke="#6aa84f" stroke-width="1.6" d="M504.1,-488C504.1,-488 410.8,-488 410.8,-488 404.8,-488 398.8,-482 398.8,-476 398.8,-476 398.8,-464 398.8,-464 398.8,-458 404.8,-452 410.8,-452 410.8,-452 504.1,-452 504.1,-452 510.1,-452 516.1,-458 516.1,-464 516.1,-464 516.1,-476 516.1,-476 516.1,-482 510.1,-488 504.1,-488"/>
+<text xml:space="preserve" text-anchor="middle" x="457.45" y="-466.25" font-family="Microsoft YaHei" font-size="15.00">光迅 002281</text>
+</g>
+<!-- sj3 -->
+<g id="node11" class="node">
+<title>sj3</title>
+<path fill="#f8cecc" stroke="#6aa84f" stroke-width="1.6" d="M504.1,-573.2C504.1,-573.2 410.8,-573.2 410.8,-573.2 404.8,-573.2 398.8,-567.2 398.8,-561.2 398.8,-561.2 398.8,-528.8 398.8,-528.8 398.8,-522.8 404.8,-516.8 410.8,-516.8 410.8,-516.8 504.1,-516.8 504.1,-516.8 510.1,-516.8 516.1,-522.8 516.1,-528.8 516.1,-528.8 516.1,-561.2 516.1,-561.2 516.1,-567.2 510.1,-573.2 504.1,-573.2"/>
+<text xml:space="preserve" text-anchor="middle" x="457.45" y="-551.75" font-family="Microsoft YaHei" font-size="15.00">仕佳 688313</text>
+<text xml:space="preserve" text-anchor="middle" x="457.45" y="-530.75" font-family="Microsoft YaHei" font-size="15.00">CW/AWG</text>
+</g>
+<!-- sj3&#45;&gt;a_sip -->
+<g id="edge6" class="edge">
+<title>sj3&#45;&gt;a_sip</title>
+<path fill="none" stroke="#6aa84f" stroke-width="1.4" stroke-dasharray="5,2" d="M516.59,-535.34C579.41,-524.9 681.24,-507.98 761.11,-494.71"/>
+<polygon fill="#6aa84f" stroke="#6aa84f" stroke-width="1.4" points="761.35,-498.22 770.64,-493.13 760.2,-491.32 761.35,-498.22"/>
+<text xml:space="preserve" text-anchor="middle" x="678.48" y="-521.92" font-family="Microsoft YaHei" font-size="13.00">过 Intel 认证</text>
+</g>
+<!-- a_cpo -->
+<g id="node16" class="node">
+<title>a_cpo</title>
+<path fill="#d5e8d4" stroke="#cc4125" stroke-width="1.6" d="M1798.75,-1030.2C1798.75,-1030.2 1582.45,-1030.2 1582.45,-1030.2 1576.45,-1030.2 1570.45,-1024.2 1570.45,-1018.2 1570.45,-1018.2 1570.45,-985.8 1570.45,-985.8 1570.45,-979.8 1576.45,-973.8 1582.45,-973.8 1582.45,-973.8 1798.75,-973.8 1798.75,-973.8 1804.75,-973.8 1810.75,-979.8 1810.75,-985.8 1810.75,-985.8 1810.75,-1018.2 1810.75,-1018.2 1810.75,-1024.2 1804.75,-1030.2 1798.75,-1030.2"/>
+<text xml:space="preserve" text-anchor="middle" x="1690.6" y="-1008.75" font-family="Microsoft YaHei" font-size="15.00">海外：英伟达 Quantum&#45;X·博通</text>
+<text xml:space="preserve" text-anchor="middle" x="1690.6" y="-987.75" font-family="Microsoft YaHei" font-size="15.00">Tomahawk5·康宁(英伟达入股)</text>
+</g>
+<!-- a_lpo&#45;&gt;a_cpo -->
+<!-- xys2 -->
+<g id="node13" class="node">
+<title>xys2</title>
+<path fill="#dae8fc" stroke="#e69138" stroke-width="1.6" d="M935.28,-684.2C935.28,-684.2 826.23,-684.2 826.23,-684.2 820.23,-684.2 814.23,-678.2 814.23,-672.2 814.23,-672.2 814.23,-639.8 814.23,-639.8 814.23,-633.8 820.23,-627.8 826.23,-627.8 826.23,-627.8 935.28,-627.8 935.28,-627.8 941.28,-627.8 947.28,-633.8 947.28,-639.8 947.28,-639.8 947.28,-672.2 947.28,-672.2 947.28,-678.2 941.28,-684.2 935.28,-684.2"/>
+<text xml:space="preserve" text-anchor="middle" x="880.75" y="-662.75" font-family="Microsoft YaHei" font-size="15.00">新易盛 300502</text>
+<text xml:space="preserve" text-anchor="middle" x="880.75" y="-641.75" font-family="Microsoft YaHei" font-size="15.00">LPO&#45;MSA 创始</text>
+</g>
+<!-- xys2&#45;&gt;a_lpo -->
+<g id="edge7" class="edge">
+<title>xys2&#45;&gt;a_lpo</title>
+<path fill="none" stroke="#e69138" stroke-width="1.4" stroke-dasharray="5,2" d="M947.75,-669.59C1002.27,-680.82 1081.79,-697.2 1151.9,-711.64"/>
+<polygon fill="#e69138" stroke="#e69138" stroke-width="1.4" points="1150.94,-715.01 1161.44,-713.6 1152.35,-708.16 1150.94,-715.01"/>
+<text xml:space="preserve" text-anchor="middle" x="1075.53" y="-710.36" font-family="Microsoft YaHei" font-size="13.00">模拟芯片外采</text>
+</g>
+<!-- xc2 -->
+<g id="node14" class="node">
+<title>xc2</title>
+<path fill="#dae8fc" stroke="#e69138" stroke-width="1.6" d="M942.4,-749C942.4,-749 819.1,-749 819.1,-749 813.1,-749 807.1,-743 807.1,-737 807.1,-737 807.1,-725 807.1,-725 807.1,-719 813.1,-713 819.1,-713 819.1,-713 942.4,-713 942.4,-713 948.4,-713 954.4,-719 954.4,-725 954.4,-725 954.4,-737 954.4,-737 954.4,-743 948.4,-749 942.4,-749"/>
+<text xml:space="preserve" text-anchor="middle" x="880.75" y="-727.25" font-family="Microsoft YaHei" font-size="15.00">中际旭创 300308</text>
+</g>
+<!-- hw -->
+<g id="node15" class="node">
+<title>hw</title>
+<path fill="#f8cecc" stroke="#e69138" stroke-width="1.6" d="M916.53,-834.2C916.53,-834.2 844.98,-834.2 844.98,-834.2 838.98,-834.2 832.98,-828.2 832.98,-822.2 832.98,-822.2 832.98,-789.8 832.98,-789.8 832.98,-783.8 838.98,-777.8 844.98,-777.8 844.98,-777.8 916.53,-777.8 916.53,-777.8 922.53,-777.8 928.53,-783.8 928.53,-789.8 928.53,-789.8 928.53,-822.2 928.53,-822.2 928.53,-828.2 922.53,-834.2 916.53,-834.2"/>
+<text xml:space="preserve" text-anchor="middle" x="880.75" y="-812.75" font-family="Microsoft YaHei" font-size="15.00">华为/海思</text>
+<text xml:space="preserve" text-anchor="middle" x="880.75" y="-791.75" font-family="Microsoft YaHei" font-size="15.00">LRO 主导</text>
+</g>
+<!-- hw&#45;&gt;a_lpo -->
+<g id="edge8" class="edge">
+<title>hw&#45;&gt;a_lpo</title>
+<path fill="none" stroke="#e69138" stroke-width="1.4" stroke-dasharray="5,2" d="M928.98,-798.96C982.32,-791 1071.91,-777.64 1150.16,-765.97"/>
+<polygon fill="#e69138" stroke="#e69138" stroke-width="1.4" points="1150.65,-769.44 1160.02,-764.5 1149.62,-762.51 1150.65,-769.44"/>
+<text xml:space="preserve" text-anchor="middle" x="1075.53" y="-789.47" font-family="Microsoft YaHei" font-size="13.00">承接 Caliopa/CIP</text>
+</g>
+<!-- a_oio -->
+<g id="node21" class="node">
+<title>a_oio</title>
+<path fill="#d5e8d4" stroke="#8e7cc3" stroke-width="1.6" d="M2175.55,-1271.2C2175.55,-1271.2 1945.75,-1271.2 1945.75,-1271.2 1939.75,-1271.2 1933.75,-1265.2 1933.75,-1259.2 1933.75,-1259.2 1933.75,-1226.8 1933.75,-1226.8 1933.75,-1220.8 1939.75,-1214.8 1945.75,-1214.8 1945.75,-1214.8 2175.55,-1214.8 2175.55,-1214.8 2181.55,-1214.8 2187.55,-1220.8 2187.55,-1226.8 2187.55,-1226.8 2187.55,-1259.2 2187.55,-1259.2 2187.55,-1265.2 2181.55,-1271.2 2175.55,-1271.2"/>
+<text xml:space="preserve" text-anchor="middle" x="2060.65" y="-1249.75" font-family="Microsoft YaHei" font-size="15.00">海外：Ayar Labs(英伟达 NVLink)</text>
+<text xml:space="preserve" text-anchor="middle" x="2060.65" y="-1228.75" font-family="Microsoft YaHei" font-size="15.00">英伟达 Rubin·GF/台积电</text>
+</g>
+<!-- a_cpo&#45;&gt;a_oio -->
+<!-- xc4 -->
+<g id="node17" class="node">
+<title>xc4</title>
+<path fill="#dae8fc" stroke="#cc4125" stroke-width="1.6" d="M1366.83,-945.2C1366.83,-945.2 1243.53,-945.2 1243.53,-945.2 1237.53,-945.2 1231.53,-939.2 1231.53,-933.2 1231.53,-933.2 1231.53,-900.8 1231.53,-900.8 1231.53,-894.8 1237.53,-888.8 1243.53,-888.8 1243.53,-888.8 1366.83,-888.8 1366.83,-888.8 1372.83,-888.8 1378.83,-894.8 1378.83,-900.8 1378.83,-900.8 1378.83,-933.2 1378.83,-933.2 1378.83,-939.2 1372.83,-945.2 1366.83,-945.2"/>
+<text xml:space="preserve" text-anchor="middle" x="1305.18" y="-923.75" font-family="Microsoft YaHei" font-size="15.00">中际旭创 300308</text>
+<text xml:space="preserve" text-anchor="middle" x="1305.18" y="-902.75" font-family="Microsoft YaHei" font-size="15.00">配合英伟达验证</text>
+</g>
+<!-- xc4&#45;&gt;a_cpo -->
+<g id="edge9" class="edge">
+<title>xc4&#45;&gt;a_cpo</title>
+<path fill="none" stroke="#cc4125" stroke-width="1.4" d="M1379.2,-933.19C1429.72,-944.39 1498.37,-959.61 1558.26,-972.88"/>
+<polygon fill="#cc4125" stroke="#cc4125" stroke-width="1.4" points="1557.14,-976.22 1567.66,-974.97 1558.65,-969.39 1557.14,-976.22"/>
+<text xml:space="preserve" text-anchor="middle" x="1508.95" y="-972.76" font-family="Microsoft YaHei" font-size="13.00">配合验证</text>
+</g>
+<!-- tf4 -->
+<g id="node18" class="node">
+<title>tf4</title>
+<path fill="#f8cecc" stroke="#cc4125" stroke-width="1.6" d="M1371.33,-1030.2C1371.33,-1030.2 1239.03,-1030.2 1239.03,-1030.2 1233.03,-1030.2 1227.03,-1024.2 1227.03,-1018.2 1227.03,-1018.2 1227.03,-985.8 1227.03,-985.8 1227.03,-979.8 1233.03,-973.8 1239.03,-973.8 1239.03,-973.8 1371.33,-973.8 1371.33,-973.8 1377.33,-973.8 1383.33,-979.8 1383.33,-985.8 1383.33,-985.8 1383.33,-1018.2 1383.33,-1018.2 1383.33,-1024.2 1377.33,-1030.2 1371.33,-1030.2"/>
+<text xml:space="preserve" text-anchor="middle" x="1305.18" y="-1008.75" font-family="Microsoft YaHei" font-size="15.00">天孚 300394</text>
+<text xml:space="preserve" text-anchor="middle" x="1305.18" y="-987.75" font-family="Microsoft YaHei" font-size="15.00">唯一 FAU 进英伟达</text>
+</g>
+<!-- tf4&#45;&gt;a_cpo -->
+<g id="edge10" class="edge">
+<title>tf4&#45;&gt;a_cpo</title>
+<path fill="none" stroke="#cc4125" stroke-width="1.4" d="M1383.77,-1002C1433.72,-1002 1499.92,-1002 1557.96,-1002"/>
+<polygon fill="#cc4125" stroke="#cc4125" stroke-width="1.4" points="1557.71,-1005.5 1567.71,-1002 1557.71,-998.5 1557.71,-1005.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1508.95" y="-1007.65" font-family="Microsoft YaHei" font-size="13.00">供 FAU</text>
+</g>
+<!-- tcg4 -->
+<g id="node19" class="node">
+<title>tcg4</title>
+<path fill="#f8cecc" stroke="#cc4125" stroke-width="1.6" d="M1359.33,-1095C1359.33,-1095 1251.03,-1095 1251.03,-1095 1245.03,-1095 1239.03,-1089 1239.03,-1083 1239.03,-1083 1239.03,-1071 1239.03,-1071 1239.03,-1065 1245.03,-1059 1251.03,-1059 1251.03,-1059 1359.33,-1059 1359.33,-1059 1365.33,-1059 1371.33,-1065 1371.33,-1071 1371.33,-1071 1371.33,-1083 1371.33,-1083 1371.33,-1089 1365.33,-1095 1359.33,-1095"/>
+<text xml:space="preserve" text-anchor="middle" x="1305.18" y="-1073.25" font-family="Microsoft YaHei" font-size="15.00">太辰光 300570</text>
+</g>
+<!-- tcg4&#45;&gt;a_cpo -->
+<g id="edge11" class="edge">
+<title>tcg4&#45;&gt;a_cpo</title>
+<path fill="none" stroke="#cc4125" stroke-width="1.4" stroke-dasharray="5,2" d="M1372.09,-1064.11C1423.19,-1054.11 1495.63,-1039.94 1558.42,-1027.66"/>
+<polygon fill="#cc4125" stroke="#cc4125" stroke-width="1.4" points="1558.8,-1031.15 1567.95,-1025.8 1557.46,-1024.28 1558.8,-1031.15"/>
+<text xml:space="preserve" text-anchor="middle" x="1508.95" y="-1047.4" font-family="Microsoft YaHei" font-size="13.00">经康宁</text>
+</g>
+<!-- sj4 -->
+<g id="node20" class="node">
+<title>sj4</title>
+<path fill="#f8cecc" stroke="#cc4125" stroke-width="1.6" d="M1351.83,-1160C1351.83,-1160 1258.53,-1160 1258.53,-1160 1252.53,-1160 1246.53,-1154 1246.53,-1148 1246.53,-1148 1246.53,-1136 1246.53,-1136 1246.53,-1130 1252.53,-1124 1258.53,-1124 1258.53,-1124 1351.83,-1124 1351.83,-1124 1357.83,-1124 1363.83,-1130 1363.83,-1136 1363.83,-1136 1363.83,-1148 1363.83,-1148 1363.83,-1154 1357.83,-1160 1351.83,-1160"/>
+<text xml:space="preserve" text-anchor="middle" x="1305.18" y="-1138.25" font-family="Microsoft YaHei" font-size="15.00">仕佳 688313</text>
+</g>
+<!-- xz5 -->
+<g id="node22" class="node">
+<title>xz5</title>
+<path fill="#f8cecc" stroke="#8e7cc3" stroke-width="1.6" d="M1755.25,-1271.2C1755.25,-1271.2 1625.95,-1271.2 1625.95,-1271.2 1619.95,-1271.2 1613.95,-1265.2 1613.95,-1259.2 1613.95,-1259.2 1613.95,-1226.8 1613.95,-1226.8 1613.95,-1220.8 1619.95,-1214.8 1625.95,-1214.8 1625.95,-1214.8 1755.25,-1214.8 1755.25,-1214.8 1761.25,-1214.8 1767.25,-1220.8 1767.25,-1226.8 1767.25,-1226.8 1767.25,-1259.2 1767.25,-1259.2 1767.25,-1265.2 1761.25,-1271.2 1755.25,-1271.2"/>
+<text xml:space="preserve" text-anchor="middle" x="1690.6" y="-1249.75" font-family="Microsoft YaHei" font-size="15.00">曦智 HK02430</text>
+<text xml:space="preserve" text-anchor="middle" x="1690.6" y="-1228.75" font-family="Microsoft YaHei" font-size="15.00">scale&#45;up 国内第一</text>
+</g>
+<!-- xz5&#45;&gt;a_oio -->
+<g id="edge12" class="edge">
+<title>xz5&#45;&gt;a_oio</title>
+<path fill="none" stroke="#8e7cc3" stroke-width="1.4" stroke-dasharray="5,2" d="M1767.86,-1243C1812.1,-1243 1869.18,-1243 1921.1,-1243"/>
+<polygon fill="#8e7cc3" stroke="#8e7cc3" stroke-width="1.4" points="1921.02,-1246.5 1931.02,-1243 1921.02,-1239.5 1921.02,-1246.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1872.25" y="-1248.65" font-family="Microsoft YaHei" font-size="13.00">路线相邻</text>
+</g>
+<!-- gk5 -->
+<g id="node23" class="node">
+<title>gk5</title>
+<path fill="#f8cecc" stroke="#8e7cc3" stroke-width="1.6" d="M1743.25,-1356.2C1743.25,-1356.2 1637.95,-1356.2 1637.95,-1356.2 1631.95,-1356.2 1625.95,-1350.2 1625.95,-1344.2 1625.95,-1344.2 1625.95,-1311.8 1625.95,-1311.8 1625.95,-1305.8 1631.95,-1299.8 1637.95,-1299.8 1637.95,-1299.8 1743.25,-1299.8 1743.25,-1299.8 1749.25,-1299.8 1755.25,-1305.8 1755.25,-1311.8 1755.25,-1311.8 1755.25,-1344.2 1755.25,-1344.2 1755.25,-1350.2 1749.25,-1356.2 1743.25,-1356.2"/>
+<text xml:space="preserve" text-anchor="middle" x="1690.6" y="-1334.75" font-family="Microsoft YaHei" font-size="15.00">光库 300620</text>
+<text xml:space="preserve" text-anchor="middle" x="1690.6" y="-1313.75" font-family="Microsoft YaHei" font-size="15.00">TFLN 供英伟达</text>
+</g>
+<!-- gk5&#45;&gt;a_oio -->
+<g id="edge13" class="edge">
+<title>gk5&#45;&gt;a_oio</title>
+<path fill="none" stroke="#8e7cc3" stroke-width="1.4" d="M1755.71,-1313.19C1801.66,-1302.58 1865.29,-1287.89 1922.45,-1274.68"/>
+<polygon fill="#8e7cc3" stroke="#8e7cc3" stroke-width="1.4" points="1923.15,-1278.12 1932.11,-1272.46 1921.57,-1271.3 1923.15,-1278.12"/>
+<text xml:space="preserve" text-anchor="middle" x="1872.25" y="-1296.24" font-family="Microsoft YaHei" font-size="13.00">供英伟达</text>
+</g>
+<!-- noeic -->
+<g id="node24" class="node">
+<title>noeic</title>
+<path fill="#f8cecc" stroke="#8e7cc3" stroke-width="1.6" d="M1763.88,-1441.2C1763.88,-1441.2 1617.33,-1441.2 1617.33,-1441.2 1611.33,-1441.2 1605.33,-1435.2 1605.33,-1429.2 1605.33,-1429.2 1605.33,-1396.8 1605.33,-1396.8 1605.33,-1390.8 1611.33,-1384.8 1617.33,-1384.8 1617.33,-1384.8 1763.88,-1384.8 1763.88,-1384.8 1769.88,-1384.8 1775.88,-1390.8 1775.88,-1396.8 1775.88,-1396.8 1775.88,-1429.2 1775.88,-1429.2 1775.88,-1435.2 1769.88,-1441.2 1763.88,-1441.2"/>
+<text xml:space="preserve" text-anchor="middle" x="1690.6" y="-1419.75" font-family="Microsoft YaHei" font-size="15.00">光迅/NOEIC 002281</text>
+<text xml:space="preserve" text-anchor="middle" x="1690.6" y="-1398.75" font-family="Microsoft YaHei" font-size="15.00">2Tb/s 3D chiplet</text>
+</g>
+<!-- L1 -->
+<g id="node25" class="node">
+<title>L1</title>
+<path fill="#d5e8d4" stroke="black" stroke-width="1.6" d="M145.68,-1190C145.68,-1190 37.38,-1190 37.38,-1190 31.38,-1190 25.38,-1184 25.38,-1178 25.38,-1178 25.38,-1166 25.38,-1166 25.38,-1160 31.38,-1154 37.38,-1154 37.38,-1154 145.68,-1154 145.68,-1154 151.68,-1154 157.68,-1160 157.68,-1166 157.68,-1166 157.68,-1178 157.68,-1178 157.68,-1184 151.68,-1190 145.68,-1190"/>
+<text xml:space="preserve" text-anchor="middle" x="91.53" y="-1168.85" font-family="Microsoft YaHei" font-size="12.00">海外锚点(技术来源)</text>
+</g>
+<!-- L2 -->
+<g id="node26" class="node">
+<title>L2</title>
+<path fill="#f8cecc" stroke="black" stroke-width="1.6" d="M504.48,-1190C504.48,-1190 410.43,-1190 410.43,-1190 404.43,-1190 398.43,-1184 398.43,-1178 398.43,-1178 398.43,-1166 398.43,-1166 398.43,-1160 404.43,-1154 410.43,-1154 410.43,-1154 504.48,-1154 504.48,-1154 510.48,-1154 516.48,-1160 516.48,-1166 516.48,-1166 516.48,-1178 516.48,-1178 516.48,-1184 510.48,-1190 504.48,-1190"/>
+<text xml:space="preserve" text-anchor="middle" x="457.45" y="-1168.85" font-family="Microsoft YaHei" font-size="12.00">国产光芯片/上游</text>
+</g>
+<!-- L1&#45;&gt;L2 -->
+<g id="edge18" class="edge">
+<title>L1&#45;&gt;L2</title>
+<path fill="none" stroke="#27ae60" stroke-width="1.4" d="M158.43,-1172C222.64,-1172 319.95,-1172 385.75,-1172"/>
+<polygon fill="#27ae60" stroke="#27ae60" stroke-width="1.4" points="385.53,-1175.5 395.53,-1172 385.53,-1168.5 385.53,-1175.5"/>
+<text xml:space="preserve" text-anchor="middle" x="249.18" y="-1177.65" font-family="Microsoft YaHei" font-size="13.00">实线=供货Tier1</text>
+</g>
+<!-- L3 -->
+<g id="node27" class="node">
+<title>L3</title>
+<path fill="#dae8fc" stroke="black" stroke-width="1.6" d="M921.78,-1190C921.78,-1190 839.73,-1190 839.73,-1190 833.73,-1190 827.73,-1184 827.73,-1178 827.73,-1178 827.73,-1166 827.73,-1166 827.73,-1160 833.73,-1154 839.73,-1154 839.73,-1154 921.78,-1154 921.78,-1154 927.78,-1154 933.78,-1160 933.78,-1166 933.78,-1166 933.78,-1178 933.78,-1178 933.78,-1184 927.78,-1190 921.78,-1190"/>
+<text xml:space="preserve" text-anchor="middle" x="880.75" y="-1168.85" font-family="Microsoft YaHei" font-size="12.00">国产模组/封装</text>
+</g>
+<!-- L2&#45;&gt;L3 -->
+<g id="edge19" class="edge">
+<title>L2&#45;&gt;L3</title>
+<path fill="none" stroke="#999999" stroke-width="1.4" stroke-dasharray="5,2" d="M517.03,-1172C595.31,-1172 733.59,-1172 814.92,-1172"/>
+<polygon fill="#999999" stroke="#999999" stroke-width="1.4" points="814.86,-1175.5 824.86,-1172 814.86,-1168.5 814.86,-1175.5"/>
+<text xml:space="preserve" text-anchor="middle" x="678.48" y="-1177.65" font-family="Microsoft YaHei" font-size="13.00">虚线=技术来源Tier2</text>
+</g>
+</g>
+</svg>
+
+    </figure>
+
+    <div class="subh" style="font-size:16px">当前并存的五条路线（谁会赢还没定）</div>
+    <div class="routes">
+      <div class="route" style="border-top-color:#3d85c6"><h4>① 传统 EML 可插拔 <span class="stage m-main">量产主力</span></h4>
+        <div class="core">分立 EML 激光器 + DSP 的标准可插拔模块。</div>
+        <div class="pc"><b>优势：</b>最成熟、互操作最好、可靠、运维简单</div>
+        <div class="pc"><b>挑战：</b>DSP 功耗高（1.6T 约 30W）；CPO 起来后利润被挤</div>
+        <div class="vbox"><b>价值量：</b>光芯片占光模块 BOM <b>40–70%</b>（高端 800G/1.6T 达 60–70%），其中 EML 单品价值占比 &gt;30%——<b>全链利润最丰厚的环节</b>，"上游芯片吃肉、下游模块喝汤"：上游芯片厂毛利 Broadcom ~68%、源杰高端放量后回升，vs 模块组装净利仅 20–40%。<b>高速 EML/200G EML 是全链最稀缺、定价权最强的卡点</b>（NVIDIA 已预订顶级 EML 产能至 2027 后）。全球有源激光芯片市场 2025 约 $30–42 亿。<span class="ptcap" style="display:inline">（中证鹏元/灼识/photoncap，2024–2026）</span></div>
+        <details class="pdetail"><summary>展开完整玩家数据（全球/中国份额 · 量价 · 客户 · 供应商）</summary><div class="ptwrap"><table class="pt">
+          <tr><th>玩家</th><th>区域</th><th>全球份额（量 / 价）</th><th>中国份额</th><th>主要客户</th><th>主要供应商</th></tr>
+          <tr><td><b>Lumentum</b> LITE</td><td class="rg-h">海外</td><td>VCSEL <b>~42–50%</b>；<b>200G EML 唯一量产、全球 ~50–60%</b></td><td>中国高速 EML 外采主力（国产化&lt;15%）</td><td>中际旭创、新易盛、Coherent；<b>NVIDIA 预订产能</b></td><td>IQE（外延片，多年长约）+ 住友 InP 衬底</td></tr>
+          <tr><td><b>Coherent</b> COHR</td><td class="rg-h">海外</td><td>收发模块 ~25%；InP 激光累计出货 &gt;2.5 亿颗；VCSEL 第二 ~37%</td><td>同上（双寡头）</td><td>中际旭创、新易盛、Cisco；NVIDIA</td><td>住友/AXT InP + 自有 6 英寸 InP（IDM）</td></tr>
+          <tr><td><b>三菱电机</b> 6503 / <b>住友</b> 5802</td><td class="rg-h">海外</td><td>EML 五寡头（100G/200G）；具体份额 <span class="dg">data_gap</span></td><td>供中国头部模块厂</td><td>中际旭创、新易盛、华为</td><td>住友/JX InP 衬底（IDM）</td></tr>
+          <tr><td><b>源杰科技</b> 688498</td><td class="rg-c">国产</td><td>激光器芯片全球第 6 <b>~3–8%</b>；硅光 CW 光源全球第 2 <b>~23.6%</b></td><td>国内高速 DFB/CW <b>龙头</b></td><td><b>中际旭创（占其营收 53%）</b>、华为、中兴</td><td>住友/AXT InP 衬底 + 自有 MOCVD 外延</td></tr>
+          <tr><td><b>光迅科技</b> 002281</td><td class="rg-c">国产</td><td>全球光器件 <b>~5.8–6.8%</b>（第 4）；唯一量产 25G EML；价 2025 营收 119 亿</td><td>国内自主可控代表，自给 &gt;60%</td><td>国内 CSP、运营商、华为/中兴</td><td>自有 6 英寸 InP 产线 + 外采衬底</td></tr>
+          <tr><td><b>长光华芯</b> 688048 / <b>仕佳</b> 688313 / <b>云岭</b>(华工参股)</td><td class="rg-c">国产</td><td>长光=高功率激光国内第一、100G EML 导入；仕佳=PLC/CW；云岭=中低端 EML</td><td>国产替代主力（光通信芯片份额仍小）</td><td>中际旭创、天孚、华工正源、中兴</td><td>自有外延 + 外采 InP 衬底</td></tr>
+          <tr><td><b>中际旭创自研硅光</b> 300308 / <b>Intel</b> / <b>博通</b></td><td>国产+海外</td><td>硅光：Intel 全球第一 ~21.5%；旭创 1.6T <b>75% 用硅光</b>（自用）</td><td>旭创硅光自用为主</td><td>自用 / 云厂 CPO</td><td>硅光代工 Tower / GF / 台积电</td></tr>
+        </table></div></details>
+        <div class="ptcap">数据时点 2024–2026；海外厂 EML 细分收入多未单列（公司综合毛利代替），国产厂"中国份额%"多 data_gap。出处：源杰/光迅年报、灼识咨询、photoncap、Coherent 8-K、Yole。</div></div>
+      <div class="route" style="border-top-color:#6aa84f"><h4>② 硅光（底座） <span class="stage m-prod">规模采用</span></h4>
+        <div class="core">硅基集成光引擎，可插拔与 CPO 通用底座。</div>
+        <div class="pc"><b>优势：</b>高集成、可规模化降本降功耗</div>
+        <div class="pc"><b>挑战：</b>良率、激光器耦合仍是工程难点</div>
+        <div class="who"><b>海外锚点：</b>Intel/博通-Acacia(IP)、GF/台积电(代工)<br><b>国产玩家溯源：</b>中际旭创 300308（自研硅光设计·1.6T 约 75%·良率 92–95% · <b>Tier1</b>）；新易盛 300502（承接美国 Alpine 50+ 硅光专利、团队源自 Intel/Broadcom · <b>Tier1</b>）；光迅 002281（IDM + 国家信息光电子创新中心·3nm DSP 1.6T 硅光 · <b>Tier1</b>）；仕佳 688313（CW DFB 光源 + AWG·1.6T AWG 过 Intel 认证进北美云厂 · <b>Tier1</b>）</div></div>
+      <div class="route" style="border-top-color:#e69138"><h4>③ LPO / LRO 线性直驱 <span class="stage m-prod">出货渗透</span></h4>
+        <div class="core">去 DSP（LPO）或半去（LRO）的低功耗可插拔。</div>
+        <div class="pc"><b>优势：</b>大幅省电（LPO 1.6T 约 10W）、保留可插拔</div>
+        <div class="pc"><b>挑战：</b>链路裕量/互操作风险上升；谁主导未定</div>
+        <div class="who"><b>海外锚点：</b>MACOM/Semtech(高线性 Driver/TIA·卡脖子)、LPO-MSA(英伟达/博通主导)<br><b>国产玩家溯源：</b>新易盛 300502（LPO-MSA 创始成员·英伟达 GB200 1.6T 核心供应商 >30% · <b>Tier1</b>）；中际旭创 300308（LPO-MSA 创始·OFC 演示 1.6T LPO · <b>Tier1</b>）；华为/海思（LRO 主导·承接收购 Caliopa/CIP 硅光·联合腾讯 OCP 发布 · <b>Tier1</b>）；华工 000988（800G LPO 海外交付）；模拟芯片仍依赖 MACOM/Semtech</div></div>
+      <div class="route" style="border-top-color:#cc4125"><h4>④ CPO 共封装 <span class="stage m-proto">早期商用</span></h4>
+        <div class="core">光引擎与交换 ASIC 共封装，先落地交换机。</div>
+        <div class="pc"><b>优势：</b>最高能效、最短走线、带宽密度最高</div>
+        <div class="pc"><b>挑战：</b>封装/良率/散热难、光故障维修远难于换模块</div>
+        <div class="who"><b>海外锚点：</b>英伟达 Quantum-X/Spectrum、博通 Tomahawk5-Bailly、康宁(英伟达 5 亿入股)<br><b>国产玩家溯源：</b>天孚 300394（<b>唯一</b>进英伟达供应链的 FAU 供应商·光引擎气密封装·与康宁互补 · <b>Tier1</b>）；中际旭创 300308（配合英伟达 Quantum-X 验证·联合开发 3.2T CPO 标准 · <b>Tier1</b>）；太辰光 300570（MPO/Shuffle box·经康宁间接进北美 CPO 链 · Tier2）；新易盛（CPO 晶圆级封装·115.2T 联合开发 · Tier2）；仕佳（CPO 三件套 FAU+EML+CW DFB · Tier2）</div></div>
+      <div class="route" style="border-top-color:#8e7cc3"><h4>⑤ 光 I/O chiplet <span class="stage m-lab">研发/原型</span></h4>
+        <div class="core">把光做进 GPU 封装的 chiplet，替代铜 NVLink。</div>
+        <div class="pc"><b>优势：</b>直击机柜内铜的带宽/距离墙</div>
+        <div class="pc"><b>挑战：</b>最不成熟、标准初建、成本高</div>
+        <div class="who"><b>海外锚点：</b>Ayar Labs（TeraPHY+SuperNova·入英伟达 NVLink Fusion·2026.3 融资 5 亿美元）、英伟达 Rubin、GF/台积电<br><b>国产玩家溯源：</b>曦智科技 HK02430（oNET 片间光网络·国内 scale-up 光互联收入第一 88.3%·2026.4 港股上市 · <b>Tier1</b>）；光库 300620（TFLN 薄膜铌酸锂调制器·2025H1 供英伟达 5000+ AM70·CPO 过微软 Azure 验证 · <b>Tier1</b>）；光迅/NOEIC 国家队（2Tb/s 3D 集成硅光 chiplet 出样 · <b>Tier1</b>）；天孚 FAU/ELS 进英伟达 CPO；多为"路线相邻"非 in-package 直供</div></div>
+    </div>
+
+    <div class="twocol">
+      <div class="ibox"><h4>铜 vs 光的边界在哪</h4><p>按"距离 × 速率"分层：机柜内最短距离（GB200 单柜 5000+ 根铜线）用铜、最省电最可靠；机柜间用光。但每代速率翻倍（100G→200G/lane），铜的有效距离就缩短一截，更多链路被迫转光。到 Rubin 代 448G/lane，是机柜内被迫上光的临界点——但英伟达明确 Rubin Ultra NVL144 机柜内仍保留铜背板。<b>结论：铜不会被快速消灭，而是退守到最短距离；光向机柜内渗透是渐进的。</b></p></div>
+      <div class="ibox"><h4>下一代谁主导（话语权转移）</h4><p>CPO 把光引擎搬进芯片封装后，价值和话语权从<b>光模块厂</b>转向<b>交换/GPU 芯片大厂</b>——博通走开放生态、英伟达垂直一体（$40 亿布局 + 把 Ayar Labs 纳入 NVLink）。光模块龙头从"卖盒子"转为"卖光引擎/封装/光芯片"，<b>价值链上移、但议价权下降</b>。国产的应对：绑大厂做 CPO 光引擎 + 上游光芯片国产替代（自给率 2023 约 35%→2025 约 58%）。</p></div>
+    </div>
+
+    <div class="evo">
+      <div class="col"><div class="when">现在 · 2026</div><h4 class="serif">缺货 + 国产弱</h4><p>800G 主流、1.6T 临近；高速光芯片严重缺货，国产只有一成。</p></div>
+      <div class="col"><div class="when">1–2 年</div><h4 class="serif">国产突破窗口</h4><p>200G 光芯片能否量产、InP 衬底能否上量，是关键拐点。<span class="conf">确定性 中</span></p></div>
+      <div class="col"><div class="when">中长期 · 3 年+</div><h4 class="serif">硅光/CPO 重排</h4><p>CPO 商用可能重排价值——谁掌握光源与集成，谁赢。<span class="conf">确定性 低 · 预判</span></p></div>
+    </div>
+
+    <div class="moneyline"><b>只记一件未来的事：</b>　这不是一轮普通的"缺货周期"，而更像一场会持续数年的"价值向上游重排"——看点不在缺不缺货，而在<b>中国能不能、多快把上游的光芯片和衬底啃下来</b>。</div>
+  </section>
+
+  <!-- Key judgments / depth -->
+  <section>
+<span id="nav-judge"></span><div class="snum">03 / 关键判断</div>
+    <h2 class="serif">看懂这条链，真正要抓的六件事</h2>
+    <p class="intro">前面讲了"是什么、未来怎么变"。但真正值钱的，是下面这些判断——全是大白话，但每条都告诉你"凭什么这么说、以后自己盯什么就能验证"。每个数字都标了出处：<span style="white-space:nowrap">📚 引用 · 🧮 计算 · ⚠️ 假设(给区间)</span>。</p>
+
+    <!-- ① 缺货传导 -->
+    <div class="mod">
+      <h3><span class="modnum">①</span>"缺货"到底意味着什么</h3>
+      <p>所有人都说光芯片缺货，但"缺多少、为什么、能撑多久"得算出来，不能拍脑袋。</p>
+      <div class="signals" style="margin-bottom:12px">
+        <b>缺口是怎么算出来的（费米估算 + 双向验证）：</b>
+        <div style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.9;margin:9px 0;color:#574f42">
+          需求(颗) 🧮 ＝ AI服务器/GPU出货量 × 光电比(每颗GPU配几个光模块) × 单模块光芯片数 × (1+冗余)<br>
+          &nbsp;&nbsp;参照：一套 576 颗 GPU 的 GB200 集群用 18432 个 800G 模块 📚；1.6T 模块用 8 颗 200G 光芯片 📚<br>
+          供给(颗) 📚 ＝ 海外(Lumentum 约 6000万/年，其中 200G 仅约 2000万) ＋ 国产爬坡(长光规划 2000–3000万)<br>
+          缺口 ＝ 需求 − 供给 → 200G/CW 尤其紧，约 <b>25–30%</b>（⚠️ 区间）
+        </div>
+        <b>双向交叉验证：</b>自上而下（机构测 800G/1.6T 模块市场 2028 超 $320亿 📚）⨯ 自下而上（按 GPU 配比加总 🧮）→ 两条路得到的紧缺程度一致，结论才可信。
+      </div>
+      <p>缺货真正的含义，是一条传导链：</p>
+      <div class="chainline">高速光芯片缺 <span class="hl">25–30%</span>　→　上游变成"卖方市场"、<span class="hl">芯片厂说了算</span>　→　开始涨价（100G 从 $5 涨到 $7–10，200G 近期涨约 <span class="hl">30%</span>）　→　从过去"越卖越便宜"变成<span class="hl">"量价齐涨"</span>，芯片厂利润弹性最大　→　海外把产能锁到 2027、国产良率才 30–40%，所以这是<span class="hl">结构性紧缺，至少撑到 2027</span></div>
+      <p style="color:var(--muted);font-size:14.5px"><b>对决策的意思：</b>缺货这个阶段，最赚钱的是<b>上游芯片</b>，不是做模块的；而且这不是一波就过的短周期。<span class="conf">确定性 中高 · 截至 2026-06</span></p>
+    </div>
+
+    <!-- ② 国产进度 -->
+    <div class="mod">
+      <h3><span class="modnum">②</span>国产替代走到哪一步了，下一个拐点在哪</h3>
+      <div class="prog">
+        <div class="seg done"><span class="t">已完成</span>原料/衬底起步</div>
+        <div class="seg done"><span class="t">已完成</span>100G 光芯片国产量产</div>
+        <div class="seg now"><span class="t">正在发生 · 2026</span>200G 光芯片量产拐点</div>
+        <div class="seg todo"><span class="t">未来</span>硅光 / CPO</div>
+      </div>
+      <p style="font-size:14.5px"><b>2026 是 200G 的关键拐点：</b>东山精密已量产、良率 85–90%、过了英伟达和 Meta 认证（跑在最前）；长光华芯小批量、2026 放量；源杰科技年底量产、已过英伟达认证。</p>
+      <p style="font-size:14px;color:var(--muted)"><b>替代空间有多大（费米·替代法 🧮）：</b>国产可替代规模 ＝ 高速光芯片市场 × 国产替代率（现约 10% → 目标约 70%，⚠️ 区间）× 价格（国产通常更低）。光是这个"从 10% 到 70%"的爬升，就是未来 3–5 年最大的产业看点。</p>
+      <div class="signals"><b>怎么判断是"真突破"而不是讲故事？</b>盯四个硬信号：① 过没过英伟达/大厂<b>认证</b>；② <b>良率</b>有没有往 60%+ 走（现在国产 30–40%，海外 60%+）；③ 进没进中际旭创/新易盛的<b>供应链</b>；④ <b>毛利率</b>起没起。<span class="conf">确定性 中 · 截至 2026-06</span></div>
+    </div>
+
+    <!-- ③ 三种性格 -->
+    <div class="mod">
+      <h3><span class="modnum">③</span>这条链上的公司，有三种"性格"</h3>
+      <p style="color:var(--muted);font-size:14.5px;margin-bottom:4px">同在一条链，投资含义完全不同——不用记术语，记这三种性格就够：</p>
+      <div class="persona">
+        <div class="p flex"><div class="tt">弹性型 · 光芯片</div><p>缺货最受益、利润弹性最大、最有定价权。但要担两件事：技术换代（硅光/CPO）和良率上不上得去。<br><b>赚得猛，也波动猛。</b></p></div>
+        <div class="p solid"><div class="tt">确定但卷 · 模组</div><p>需求最确定、中国全球第一。但利润薄、拼的是产能和交付，不是单价。<br><b>看得见的增长，赚的是辛苦钱。</b></p></div>
+        <div class="p calm"><div class="tt">稳健型 · 无源/器件</div><p>国产较成熟、波动小，跟着整个行业的景气走。<br><b>不惊艳，但稳。</b></p></div>
+      </div>
+    </div>
+
+    <!-- ④ 变数 -->
+    <div class="mod">
+      <h3><span class="modnum">④</span>最大的三个变数（自己盯什么就能验证）</h3>
+      <table class="vtab">
+        <tr><th>变数</th><th>看多的人说</th><th>看空的人说</th><th>盯什么验证</th></tr>
+        <tr><td><b>国产 200G 量产</b></td><td class="bull">东山已过认证，拐点已现</td><td class="bear">良率仍约 40% vs 海外 60%，客户认证慢</td><td>认证公告 / 良率 / 出货</td></tr>
+        <tr><td><b>CPO/硅光颠覆</b></td><td class="bull">还要约 3 年，EML 仍是主力</td><td class="bear">2027 商用可能换掉传统 EML</td><td>龙头路线图 / CPO 商用进度</td></tr>
+        <tr><td><b>缺货会不会缓解</b></td><td class="bull">结构性紧缺撑到 2027</td><td class="bear">海外扩产 + 硅光分流需求</td><td>芯片价格 / 交期（现 12–16 周）</td></tr>
+      </table>
+      <p style="color:var(--faint);font-size:13px">不替你下结论——但知道盯什么，你就能自己跟踪这场争论谁对。</p>
+    </div>
+
+    <!-- ⑤ 历史 -->
+    <div class="mod">
+      <h3><span class="modnum">⑤</span>历史这面镜子</h3>
+      <p style="font-size:14.5px">这轮光芯片缺货，很像 2023–24 年的 <b>HBM 内存缺货</b>：都是 AI 拉动、海外垄断、量价齐升、国产在后面追。也像更早的<b>面板、LED 周期</b>。这些周期有个共同规律——</p>
+      <p style="font-size:15px"><b>缺货的中段，是上游材料/芯片最赚钱的时候；一旦"扩产到位 + 技术换代"，价格就会掉头。</b>所以真正要盯的拐点，是<b>新产能大规模兑现</b>和<b>硅光/CPO 商用</b>这两件事。<span class="conf">历史类比 · 仅供参考</span></p>
+    </div>
+
+    <!-- ⑥ 跟踪清单 -->
+    <div class="mod">
+      <h3><span class="modnum">⑥</span>以后自己怎么持续跟踪</h3>
+      <div class="signals">公开渠道就能查的六个信号：<b>① 光芯片价格与交期</b>（涨价/拉长=紧缺加剧）<b>② 光芯片厂毛利率</b>（起=定价权兑现）<b>③ 在手订单 / 合同负债</b>（需求能见度）<b>④ 认证 / 扩产公告</b>（国产突破与供给变化）<b>⑤ 云厂 Capex 与 1.6T/3.2T 招标</b>（终端需求）<b>⑥ CPO / 硅光商用进度</b>（颠覆拐点）。</div>
+    </div>
+  </section>
+
+  <!-- Roundtable -->
+  <section>
+<span id="nav-rt"></span><div class="snum">04 / 产业圆桌</div>
+    <h2 class="serif">五位专家，吵一场</h2>
+    <p class="intro">同一条链，不同视角看到的不一样。请来技术、商业、产业、二级交易员、咨询五位专家，就一个问题深聊——目标是把话讲透，不是争输赢。</p>
+
+    <div class="rt-q">议题：未来 3 年，这条链的价值与瓶颈，会往哪里迁移？</div>
+    <div class="host"><b>【主持】</b>　先把概念定清楚：我们说"价值迁移"，指的是利润从一个环节流向另一个环节。请各位先表态——价值会往上游走吗？</div>
+
+    <div class="turn t1"><div class="nm">技术专家 <span class="mb">· INTP</span><span class="act">洞察</span></div>
+      <p>从物理和工艺看，价值<b>必然</b>往上游走。硅光和 CPO 把最难啃的骨头集中到了光源和集成——也就是光芯片和衬底。技术难度在哪，长期利润就在哪。</p>
+      <div class="tldr">简言之：技术决定价值上移，这是物理规律。</div></div>
+
+    <div class="turn t2"><div class="nm">商业专家 <span class="mb">· ESTJ</span><span class="act">质询</span></div>
+      <p>反问技术专家：技术难，不等于赚到钱。模组厂离客户最近、能打包整套方案、还能压上游的价。历史上"难做的环节"被"离钱近的环节"拿走利润的事，多了去了。价值未必让得出来。</p>
+      <div class="tldr">简言之：离客户近的人，往往才是分钱的人。</div></div>
+
+    <div class="turn t3"><div class="nm">产业专家 <span class="mb">· INTJ</span><span class="act">补充</span></div>
+      <p>两位说的都对一半，关键是<b>节奏</b>。价值是否真的留在国内上游，取决于国产光芯片、衬底的突破速度。突破慢，利润就被海外上游赚走，国内只剩组装的薄利；突破快，才轮得到国产上游吃肉。</p>
+      <div class="tldr">简言之：价值往哪迁是技术问题，留不留得住是节奏问题。</div></div>
+
+    <div class="turn t4"><div class="nm">二级市场交易员 <span class="mb">· ENTP</span><span class="act">洞察</span></div>
+      <p>有意思的是——市场现在只在交易"缺货"这件事，<b>还没有在交易"价值迁移的节奏"</b>。所有人都知道光芯片缺，但很少有人去算"200G 量产到底哪个季度兑现"。认知差已经从"缺不缺货"挪到了"兑现快不快"。</p>
+      <div class="tldr">简言之：市场在交易缺货，还没交易"谁先量产"。</div></div>
+
+    <div class="turn t5"><div class="nm">咨询专家 <span class="mb">· INFJ</span><span class="act">洞察</span></div>
+      <p>拉到更大的框架：对标海外，Lumentum、Coherent 这些上游光芯片公司，确实拿走了产业链里很厚的利润。所以"价值在上游"在全球是被验证过的。中国的问题不是方向，而是<b>能不能突破高端</b>——这是个"能力"问题，不是"机会"问题。</p>
+      <div class="tldr">简言之：方向海外已验证，中国卡在"高端能力"。</div></div>
+
+    <div class="host"><b>【主持】</b>　本轮核心争议浮现了——价值往上游迁是<b>技术必然</b>，但能不能落到国产上游，卡在<b>商业卡位</b>与<b>突破节奏</b>。</div>
+
+    <div class="ascii">         核心争议：价值能不能真的迁到"国产上游"？
+
+   技术必然 ───────────────────────────► 价值应往上游(光芯片/衬底)
+       │                                          │
+       │  商业现实：模组厂卡客户、压上游价          │
+       │  落地节奏：国产高端突破慢                  │
+       ▼                                          ▼
+   ┌─────────────┐      断层线        ┌─────────────┐
+   │ 方向：往上游 │◄─── 谁、多快 ───►│ 落点：国产? │
+   └─────────────┘                    └─────────────┘
+        裁决变量：① 200G 光芯片量产兑现的季度
+                  ② InP 衬底国产上量的速度</div>
+
+    <div class="host"><b>【主持】</b>　更深一层的问题：<b>决定"价值落到国产上游"的，到底是技术突破，还是客户愿不愿意用国产？</b>（指令：可 / 止 / 深入此节 / 引入新人物）</div>
+
+    <div class="net">
+      <div class="row"><span class="k">已达成共识</span>价值方向往上游（光芯片/材料）迁移——技术与海外对标都支持。</div>
+      <div class="row"><span class="k">仍开放的分歧</span>① 国产能不能、多快突破高端光芯片；② 模组厂会不会让出利润；③ CPO 颠覆窗口是 18 个月还是 3 年。</div>
+      <div class="row"><span class="k">涌现洞察</span>外界最大的误解，是把这条链当成"一轮缺货周期"——它实际是一场会持续数年的"价值向上游重排"，真正该盯的指标是"国产 200G 量产兑现的节奏"，而非缺货本身。</div>
+    </div>
+  </section>
+
+  <!-- footer -->
+  <footer>
+    <p><span class="k">信息来源</span>（公开资料，时间点见下；具体份额/财务以原始披露为准）：</p>
+    <ul>
+      <li>光模块成本结构与各环节毛利率（光芯片~50%/无源~40%/组装~25%；芯片占模块成本 60–70%）· 前瞻 / 新浪 / 通信 Pro，2026-01~05 <span class="datalbl">二级 · 中</span></li>
+      <li>光芯片缺货与涨价（100G $5→$7-10、200G +约30%，缺口 25–30%，结构性到 2027）· 新浪 / 东方财富 / 中金在线，2026-04~05 <span class="datalbl">二级 · 中</span></li>
+      <li>国产 200G EML 进度（东山量产良率 85-90% 过英伟达/Meta；长光小批量；源杰年底量产过英伟达）· 新浪 / icspec / 东方财富，2026 <span class="datalbl">三级 · 中</span></li>
+    </ul>
+    <p><span class="k">待补充（更准需要）</span>：各环节价值占比的精确数据、三家公司最新规格与产能进度——建议补行业深度研报 / 调研纪要（并注明其时间点）。<span class="datalbl">待核验</span></p>
+    <p class="note">本报告由 industry-chain-investing v0.9 生成（每环节含价值量+玩家全球/中国份额[量/价]+客户/供应商，数据可追溯；代际演进叙事；Graphviz 谱系） ｜ 定位：产业链科普介绍 ｜ 信息截至 2026-06 ｜ 技术路线谱系图为 <b>Graphviz 真实渲染</b>（源 <code>光模块-tech-lineage.dot</code> + <code>generate_techmap.py</code>）；国产玩家溯源(供货/技术来源/Tier)见五条路线卡 ｜ 内嵌方法：<code>market-sizing</code>(量化) + <code>technology-mapping</code>(谱系，产业链适配) + 李继刚「圆桌讨论」｜ 仅供学习了解产业，<b>不构成投资建议</b>。</p>
+  </footer>
+
+</div>
+</body>
+</html>

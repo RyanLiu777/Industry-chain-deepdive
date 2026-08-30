@@ -1,0 +1,94 @@
+// 光模块/光互联 · 技术路线代际谱系（产业链适配版 technology-mapping）
+// 截至 2026-06。节点=海外锚点+国产玩家；边=供货(Tier1 实线)/技术来源·承接(Tier2 虚线)。
+// 短标签总览图（详细份额/客户/供应商见报告各环节表格）。渲染：dot -Tsvg
+digraph optical_interconnect_lineage {
+  graph [rankdir=LR, bgcolor="white", fontname="Microsoft YaHei", dpi=150,
+         nodesep=0.4, ranksep=1.0, splines=true, compound=true, fontsize=20, labelloc=t,
+         label="光互联技术路线谱系 · 5 条路线 × 海外锚点 × 国产玩家 · 截至 2026-06"];
+  node  [fontname="Microsoft YaHei", fontsize=15, style="filled,rounded", shape=box, penwidth=1.6, margin="0.20,0.10", height=0.5];
+  edge  [fontname="Microsoft YaHei", fontsize=13, penwidth=1.4];
+
+  // 配色：海外锚点=#d5e8d4 绿 / 国产光芯片·上游=#f8cecc 粉 / 国产模组·下游=#dae8fc 蓝
+
+  // ① 传统 EML 可插拔（蓝框 #3d85c6）
+  subgraph cluster_eml {
+    label="① 传统 EML 可插拔"; color="#3d85c6"; fontcolor="#3d85c6"; penwidth=2.4; fontsize=17;
+    node [color="#3d85c6"];
+    a_eml [label="海外：Lumentum·Coherent·三菱\n(EML) / Marvell·博通(DSP)", fillcolor="#d5e8d4"];
+    yj   [label="源杰 688498", fillcolor="#f8cecc"];
+    gx   [label="光迅 002281", fillcolor="#f8cecc"];
+    hg   [label="华工·云岭 000988", fillcolor="#f8cecc"];
+    cgh  [label="长光华芯 688048", fillcolor="#f8cecc"];
+    mod1 [label="中际旭创·新易盛(模组)", fillcolor="#dae8fc"];
+  }
+  yj->a_eml [style=dashed,color="#3d85c6",label="对标替代"];
+  gx->a_eml [style=dashed,color="#3d85c6",label="承接 Almae"];
+  hg->a_eml [style=dashed,color="#3d85c6",label="参股云岭"];
+  yj->mod1 [color="#27ae60",label="供货"];
+
+  // ② 硅光（绿框 #6aa84f）
+  subgraph cluster_sip {
+    label="② 硅光（底座）"; color="#6aa84f"; fontcolor="#6aa84f"; penwidth=2.4; fontsize=17;
+    node [color="#6aa84f"];
+    a_sip [label="海外：Intel·博通-Acacia(IP)\nTower·GF·台积电(代工)", fillcolor="#d5e8d4"];
+    xc3  [label="中际旭创 300308\n自研硅光 1.6T~75%", fillcolor="#dae8fc"];
+    xys3 [label="新易盛 300502", fillcolor="#dae8fc"];
+    gx3  [label="光迅 002281", fillcolor="#f8cecc"];
+    sj3  [label="仕佳 688313\nCW/AWG", fillcolor="#f8cecc"];
+  }
+  xys3->a_sip [style=dashed,color="#6aa84f",label="承接 Alpine"];
+  sj3->a_sip [style=dashed,color="#6aa84f",label="过 Intel 认证"];
+
+  // ③ LPO/LRO 线性（橙框 #e69138）
+  subgraph cluster_lpo {
+    label="③ LPO / LRO 线性"; color="#e69138"; fontcolor="#e69138"; penwidth=2.4; fontsize=17;
+    node [color="#e69138"];
+    a_lpo [label="海外：MACOM·Semtech(Driver/TIA)\nLPO-MSA(英伟达·博通)", fillcolor="#d5e8d4"];
+    xys2 [label="新易盛 300502\nLPO-MSA 创始", fillcolor="#dae8fc"];
+    xc2  [label="中际旭创 300308", fillcolor="#dae8fc"];
+    hw   [label="华为/海思\nLRO 主导", fillcolor="#f8cecc"];
+  }
+  xys2->a_lpo [style=dashed,color="#e69138",label="模拟芯片外采"];
+  hw->a_lpo [style=dashed,color="#e69138",label="承接 Caliopa/CIP"];
+
+  // ④ CPO 共封装（红框 #cc4125）
+  subgraph cluster_cpo {
+    label="④ CPO 共封装"; color="#cc4125"; fontcolor="#cc4125"; penwidth=2.4; fontsize=17;
+    node [color="#cc4125"];
+    a_cpo [label="海外：英伟达 Quantum-X·博通\nTomahawk5·康宁(英伟达入股)", fillcolor="#d5e8d4"];
+    xc4  [label="中际旭创 300308\n配合英伟达验证", fillcolor="#dae8fc"];
+    tf4  [label="天孚 300394\n唯一 FAU 进英伟达", fillcolor="#f8cecc"];
+    tcg4 [label="太辰光 300570", fillcolor="#f8cecc"];
+    sj4  [label="仕佳 688313", fillcolor="#f8cecc"];
+  }
+  xc4->a_cpo [color="#cc4125",label="配合验证"];
+  tf4->a_cpo [color="#cc4125",label="供 FAU"];
+  tcg4->a_cpo [style=dashed,color="#cc4125",label="经康宁"];
+
+  // ⑤ 光 I/O chiplet（紫框 #8e7cc3）
+  subgraph cluster_oio {
+    label="⑤ 光 I/O chiplet"; color="#8e7cc3"; fontcolor="#8e7cc3"; penwidth=2.4; fontsize=17;
+    node [color="#8e7cc3"];
+    a_oio [label="海外：Ayar Labs(英伟达 NVLink)\n英伟达 Rubin·GF/台积电", fillcolor="#d5e8d4"];
+    xz5  [label="曦智 HK02430\nscale-up 国内第一", fillcolor="#f8cecc"];
+    gk5  [label="光库 300620\nTFLN 供英伟达", fillcolor="#f8cecc"];
+    noeic[label="光迅/NOEIC 002281\n2Tb/s 3D chiplet", fillcolor="#f8cecc"];
+  }
+  xz5->a_oio [style=dashed,color="#8e7cc3",label="路线相邻"];
+  gk5->a_oio [color="#8e7cc3",label="供英伟达"];
+
+  // 5 条路线纵向堆叠
+  edge [style=invis, weight=10];
+  a_eml->a_sip->a_lpo->a_cpo->a_oio;
+
+  // 图例
+  subgraph cluster_legend {
+    label="图例"; color="#999999"; fontsize=14;
+    node [fontsize=12];
+    L1 [label="海外锚点(技术来源)", fillcolor="#d5e8d4"];
+    L2 [label="国产光芯片/上游", fillcolor="#f8cecc"];
+    L3 [label="国产模组/封装", fillcolor="#dae8fc"];
+    L1->L2 [label="实线=供货Tier1", color="#27ae60", style=solid];
+    L2->L3 [label="虚线=技术来源Tier2", style=dashed, color="#999999"];
+  }
+}
